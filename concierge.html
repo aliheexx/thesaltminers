@@ -835,6 +835,13 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
     notes: 'entry.1522453067'
   };
   var PANTRY_LABEL = 'Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb';
+  /* Google Form radio options must match exactly (the on-page data-label omits the price) */
+  var PLAN_OPTIONS = {
+    oneday: '1 Day — A Day with Korea’s Chefs ($25)',
+    threedays: '3 Days — 3-Day Chef Route ($49)',
+    fullweek: '5–7 Days — Full Week Chef Concierge ($89)',
+    unsure: 'Not sure yet — advise me'
+  };
 
   var form = document.getElementById('requestForm');
   var errorEl = document.getElementById('formError');
@@ -1015,7 +1022,7 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
        With mode:'no-cors' the response is opaque; a network failure or
        timeout rejects and shows an error instead of the thank-you modal. */
     var params = new URLSearchParams();
-    params.append(ENTRY.plan, payload.packageLabel);
+    params.append(ENTRY.plan, PLAN_OPTIONS[payload.package] || payload.packageLabel);
     params.append(ENTRY.dates, payload.arrival + ' → ' + payload.departure);
     params.append(ENTRY.partyBudget, payload.party + (payload.budget ? ' · ' + payload.budget + ' per person' : ' · budget not set'));
     payload.areas.forEach(function(a){ params.append(ENTRY.areas, a); });
