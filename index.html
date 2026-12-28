@@ -1,306 +1,1147 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>the salt miners — 첫 모임·쿠킹클래스 소식</title>
+<meta name="theme-color" content="#F0EBE0">
+<title>the salt miners — Korea Chef Table Concierge · The tables of the chefs we’ve introduced</title>
+<meta name="description" content="The Salt Miners introduces Korea’s chefs one at a time — 001 through 008. Our concierge connects you to their counters, bars and rooms anywhere in Korea: Korean phone and Naver reservations, a day-by-day route, and each chef’s story and menu in English. 100% remote.">
+<meta property="og:title" content="the salt miners — Korea Chef Table Concierge">
+<meta property="og:description" content="The tables of the chefs we’ve introduced — reserved in Korean, routed around your days, explained in English. Anywhere in Korea: Seoul, Busan, Jeju, Gyeongju, Gangneung & beyond. 100% remote.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--brown:#0E0F11;--cream:#F4F5F7;--red:#C0C6CE;--line:rgba(220,225,232,.20);--muted:rgba(220,225,232,.68)}
-  *{box-sizing:border-box} html{scroll-behavior:smooth}
-  body{margin:0;background:var(--brown);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:560px;margin:0 auto;padding:28px 22px calc(56px + env(safe-area-inset-bottom))}
-  header{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  header b{color:var(--cream);letter-spacing:.08em}
-  .hero{padding:64px 0 44px;border-bottom:1px solid var(--line)}
-  .eyebrow{color:var(--red);font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
-  h1{font-size:clamp(44px,13vw,72px);line-height:.98;letter-spacing:-.045em;margin:18px 0 24px;font-weight:900}
-  h1 .thin{display:block;font-weight:300;letter-spacing:-.03em}
-  .lead{font-size:19px;line-height:1.65;margin:0;color:var(--cream)}
-  .sub{font-size:16px;line-height:1.7;color:var(--muted);margin:18px 0 0}
-  .honest{margin-top:28px;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(220,225,232,.06);line-height:1.65;font-size:15px}
-  .honest b{color:#fff}
-  .cta{display:block;text-align:center;background:linear-gradient(135deg,#E8ECF1,#AEB6C2);color:#0E0F11;text-decoration:none;font-weight:900;font-size:18px;padding:18px;border-radius:999px;margin-top:28px}
-  section{padding:42px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:30px;letter-spacing:-.035em;line-height:1.15;margin:0 0 12px}
-  .desc{color:var(--muted);line-height:1.65;margin:0 0 24px}
-  .cat-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 18px;padding:2px 0 4px;min-width:0;-webkit-overflow-scrolling:touch}
-  .cat-tabs::-webkit-scrollbar{display:none}
-  .cat-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:15px;font-weight:700;letter-spacing:-.01em;cursor:pointer;font-family:inherit;transition:.15s}
-  .cat-tab:hover{color:var(--cream);border-color:rgba(220,225,232,.45)}
-  .cat-tab[aria-pressed="true"]{background:var(--cream);color:var(--brown);border-color:var(--cream)}
-  .cat-tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-  .cat-tab .n{font-size:12px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;background:rgba(220,225,232,.18)}
-  .cat-tab[aria-pressed="true"] .n{background:rgba(14,15,17,.12)}
-  .cat{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;margin-left:5px;border:1px solid currentColor;border-radius:999px;opacity:.6;white-space:nowrap;vertical-align:1px}
-  form{display:grid;gap:30px}
-  fieldset{border:0;padding:0;margin:0;min-width:0}
-  legend{font-size:19px;font-weight:900;margin-bottom:6px;padding:0}
-  .hint{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
-  .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .chip{max-width:100%}
-  .chip input{position:absolute;opacity:0;pointer-events:none}
-  .chip span{display:inline-block;max-width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:999px;color:var(--cream);font-size:15px;line-height:1.35;cursor:pointer;transition:.15s}
-  .chip input:checked+span{background:var(--cream);color:var(--brown);border-color:var(--cream);font-weight:800}
-  .chip .menu{font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted)}
-  .chip input:checked+span .menu{color:rgba(14,15,17,.66)}
-  .chip.always span{border-style:dashed;color:var(--muted)}
-  .chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-  .other-wrap{display:grid;gap:8px;margin-top:14px}
-  .other-label{font-size:14px;color:var(--muted)}
-  input[type=text]{width:100%;background:transparent;border:1px solid var(--line);border-radius:16px;color:var(--cream);padding:16px;font-size:17px;outline:none}
-  input[type=text]:focus{border-color:var(--cream)}
-  input::placeholder{color:rgba(220,225,232,.38)}
-  button{border:0;background:linear-gradient(135deg,#E8ECF1,#AEB6C2);color:#0E0F11;border-radius:999px;padding:19px;font-size:18px;font-weight:900;cursor:pointer;min-height:44px}
-  button:disabled{opacity:.6;cursor:default}
-  .form-error{display:none;margin:-16px 0 0;padding:12px 14px;border:1px solid rgba(255,180,168,.45);border-radius:14px;background:rgba(255,180,168,.08);color:#FFC4B8;font-size:15px;font-weight:700;line-height:1.5}
-  .form-error.show{display:block}
-  .privacy{font-size:13px;color:var(--muted);line-height:1.6;text-align:center;margin:-14px 0 0}
-  .done{display:none;padding:28px 22px;border:1px solid var(--line);border-radius:22px;background:rgba(220,225,232,.07);line-height:1.65}
-  .done.show{display:block}.done h3{font-size:26px;margin:0 0 10px;letter-spacing:-.03em}
-  footer{padding-top:34px;color:var(--muted);font-size:13px;line-height:1.7}
-  [hidden]{display:none !important}
-  @media(max-width:380px){.wrap{padding-left:18px;padding-right:18px}}
+/* ==========================================================================
+   the salt miners — Korea Chef Table Concierge (concept landing page)
+   Palette & mood inherited from the editorial “sel gris” specimen sheet:
+   off-white paper, stone rules, charcoal ink, espresso band, a single seal red.
+   ========================================================================== */
+:root{
+  --paper:#F0EBE0;
+  --paper-hi:#F8F5EE;
+  --paper-lo:#E6DFD1;
+  --ink:#1B1712;
+  --ink-2:#4B4438;
+  --ink-3:#776E5E;
+  --rule:#C9C0AE;
+  --rule-strong:#A39881;
+  --espresso:#1F1813;
+  --espresso-2:#281F18;
+  --cream:#F3EEE2;
+  --cream-dim:#BEB3A0;
+  --seal:#9A3B26;
+  --seal-soft:#7B2D1D;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none !important}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word;
+}
+body.no-scroll{overflow:hidden}
+::selection{background:var(--ink);color:var(--paper-hi)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+img{max-width:100%}
+
+/* paper grain over everything (below modals) */
+.grain{
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.30;mix-blend-mode:multiply;
+}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+@media (min-width:760px){ .wrap{padding:0 56px} }
+
+/* ---------- top bar ---------- */
+.top{border-bottom:1px solid var(--rule-strong);background:var(--paper);position:relative;z-index:5}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.brand{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand b{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1}
+.brand span{font-family:var(--cond);font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3)}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-size:13.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding:6px 0;letter-spacing:.005em}
+.nav a:hover{border-bottom-color:var(--ink-2);color:var(--ink)}
+.top-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--ink);font-size:13px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap;transition:background .16s,color .16s}
+.top-cta:hover{background:var(--ink);color:var(--paper-hi)}
+@media (max-width:900px){ .nav{display:none} }
+@media (max-width:520px){ .brand span{display:none} .top-in{min-height:62px} .top-cta{padding:0 14px} }
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(46px,6.5vw,92px) 0 clamp(44px,6vw,76px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,60px);align-items:end}
+@media (min-width:980px){
+  .hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(300px,.7fr);gap:clamp(36px,4vw,60px)}
+}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--seal);flex:0 0 auto}
+.hero h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(48px,7.2vw,98px);
+  line-height:.95;letter-spacing:-.018em;
+  margin:20px 0 0;color:var(--ink);
+}
+.hero h1 em{font-style:italic;letter-spacing:-.01em}
+.lead{
+  margin:clamp(20px,2.4vw,28px) 0 0;
+  font-size:clamp(16.5px,1.35vw,19px);line-height:1.62;
+  color:var(--ink-2);max-width:35em;
+}
+.lead strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(26px,3vw,36px)}
+.btn-dark{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:22px;
+  min-height:56px;padding:0 22px 0 26px;background:var(--ink);color:var(--paper-hi);
+  text-decoration:none;font-size:14.5px;font-weight:500;letter-spacing:.02em;border:1px solid var(--ink);
+  transition:background .16s,color .16s;
+}
+.btn-dark .ar{font-family:var(--cond);font-size:19px;line-height:1;font-weight:500}
+.btn-dark:hover{background:transparent;color:var(--ink)}
+.link-quiet{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--ink-2);padding:8px 0}
+.link-quiet:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.hero-fine{margin:22px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-3);letter-spacing:.01em}
+.hero-fine i{font-style:normal;color:var(--rule-strong);margin:0 6px}
+
+/* table slip prop */
+.slip{
+  position:relative;width:100%;max-width:400px;justify-self:start;
+  background:var(--paper-hi);border:1px solid var(--ink);
+  padding:22px 22px 20px;
+  box-shadow:0 1px 0 rgba(27,23,18,.06),0 26px 46px -24px rgba(27,23,18,.36);
+  transform:rotate(.9deg);
+}
+@media (min-width:980px){ .slip{justify-self:end;transform:rotate(1.4deg)} }
+.slip-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px;font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-2)}
+.slip-room{font-family:var(--serif);font-size:31px;line-height:1.02;letter-spacing:-.01em;margin:18px 0 14px}
+.slip-room em{display:block;font-style:italic;font-size:20px;color:var(--ink-2);margin-top:5px;letter-spacing:0}
+.slip-rows{margin:0}
+.slip-rows > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.slip-rows dt{font-family:var(--cond);font-size:11.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);flex:0 0 auto}
+.slip-rows dd{margin:0;font-size:13px;line-height:1.4;text-align:right;color:var(--ink);font-weight:500}
+.slip-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px}
+.slip-by{font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.slip-stamp{
+  flex:0 0 auto;border:2px solid var(--seal);color:var(--seal);
+  font-family:var(--cond);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+  line-height:1.12;text-align:center;padding:6px 9px 5px;transform:rotate(-6deg);opacity:.88;
+}
+
+/* ---------- ticker ---------- */
+.ticker{overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:13px 0;white-space:nowrap}
+.ticker-track{display:inline-flex;align-items:center;animation:tick 52s linear infinite;will-change:transform}
+.ticker-group{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--cond);font-size:13px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-2)}
+.ticker-group i{font-style:normal;color:var(--seal);font-size:12px;line-height:1}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  *,*::before,*::after{transition-duration:.001ms !important}
+}
+
+/* ---------- shared section chrome ---------- */
+.sec{padding:clamp(62px,8.5vw,112px) 0;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 44px;margin-bottom:clamp(34px,4.5vw,58px)}
+@media (min-width:860px){
+  .sec-head{grid-template-columns:170px minmax(0,1fr);align-items:start}
+  .sec-head .sec-label{grid-column:1;grid-row:1}
+  .sec-head h2{grid-column:2;grid-row:1}
+  .sec-head .sec-lede{grid-column:2;grid-row:2}
+}
+.sec-label{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--ink);padding-top:11px;margin:0;font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.sec-label span{color:var(--seal)}
+.sec-head h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(36px,4.5vw,62px);line-height:1.01;letter-spacing:-.018em;
+  margin:0;color:var(--ink);
+}
+.sec-head h2 em{font-style:italic}
+.sec-lede{margin:0;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.66;color:var(--ink-2);max-width:36em}
+
+/* ---------- 01 the chefs ---------- */
+.gap-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 56px}
+@media (min-width:820px){ .gap-cols{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.gap-cols p{margin:0;font-size:15.5px;line-height:1.78;color:var(--ink-2)}
+.gap-cols p strong{color:var(--ink);font-weight:600}
+.points{display:grid;grid-template-columns:minmax(0,1fr);gap:30px 36px;margin-top:clamp(40px,5vw,64px)}
+@media (min-width:820px){ .points{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.point{border-top:1px solid var(--ink);padding-top:15px}
+.point .no{font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.17em;color:var(--seal)}
+.point h3{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.1vw,30px);line-height:1.08;letter-spacing:-.008em;margin:9px 0 10px}
+.point p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink-2)}
+.pull{margin:clamp(38px,4.5vw,58px) 0 0;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.9vw,26px);line-height:1.35;color:var(--ink);max-width:30em}
+
+/* ---------- 02 how it works ---------- */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 28px}
+@media (min-width:640px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:980px){ .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:0} }
+.step{border-top:1px solid var(--ink);padding-top:14px}
+@media (min-width:980px){
+  .step{padding-right:26px}
+  .step + .step{border-left:1px solid var(--rule);padding-left:26px}
+}
+.step .step-no{font-family:var(--serif);font-size:44px;line-height:.9;color:var(--rule-strong)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.08;margin:14px 0 8px;letter-spacing:-.008em}
+.step p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink-2)}
+
+/* ---------- 03 menus (espresso band) ---------- */
+.menus{background:var(--espresso);color:var(--cream);padding:clamp(62px,8.5vw,112px) 0;border-top:1px solid var(--espresso)}
+.menus .sec-label{border-top-color:rgba(243,238,226,.4);color:var(--cream-dim)}
+.menus .sec-label span{color:#DFA58A}
+.menus .sec-head h2{color:var(--cream)}
+.menus .sec-lede{color:var(--cream-dim)}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid rgba(243,238,226,.28)}
+@media (min-width:900px){ .tiers{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.tier{display:flex;flex-direction:column;min-width:0;padding:26px 0 30px;border-top:1px solid rgba(243,238,226,.18)}
+.tier:first-child{border-top:0}
+@media (min-width:900px){
+  .tier{border-top:0;border-left:1px solid rgba(243,238,226,.18);padding:28px clamp(18px,2.2vw,30px) 32px}
+  .tier:first-child{border-left:0;padding-left:0}
+  .tier:last-child{padding-right:0}
+  .tier.featured{background:rgba(243,238,226,.065);border-left:1px solid rgba(243,238,226,.3);border-right:1px solid rgba(243,238,226,.3);padding-left:clamp(18px,2.2vw,30px);padding-right:clamp(18px,2.2vw,30px)}
+}
+@media (max-width:899px){
+  .tier{padding:26px 0 30px}
+  .tier.featured{background:rgba(243,238,226,.065);border:1px solid rgba(243,238,226,.3);padding:24px 20px 28px;margin:6px 0}
+  .tier.featured + .tier{border-top:0}
+}
+.tier-kicker{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:25.3px;font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+.tag{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--cream);color:var(--espresso);padding:4px 8px;white-space:nowrap}
+.tier-name{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.8vw,40px);line-height:1.02;letter-spacing:-.01em;margin:16px 0 5px;color:var(--cream)}
+.tier-sub{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.32;color:var(--cream-dim);margin:0 0 20px}
+@media (min-width:900px){ .tier-name{min-height:2.05em} .tier-sub{min-height:2.64em} }
+.tier-price{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:clamp(54px,5vw,76px);line-height:.9;color:var(--cream)}
+.tier-price span{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+.tier ul{list-style:none;margin:6px 0 26px;padding:18px 0 0;border-top:1px solid rgba(243,238,226,.18);display:grid;gap:9px;font-size:14px;line-height:1.55;color:var(--cream)}
+.tier li{position:relative;padding-left:18px}
+.tier li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--cream-dim)}
+.tier-cta{
+  margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;
+  border:1px solid rgba(243,238,226,.42);background:transparent;color:var(--cream);
+  font-family:var(--sans);font-size:13.5px;font-weight:500;letter-spacing:.02em;
+  padding:15px 16px;cursor:pointer;text-align:left;transition:background .18s,color .18s,border-color .18s;
+}
+.tier-cta .ar{font-family:var(--cond);font-size:18px;line-height:1}
+.tier-cta:hover{background:var(--cream);color:var(--espresso);border-color:var(--cream)}
+.tier.featured .tier-cta{background:var(--cream);color:var(--espresso);border-color:var(--cream)}
+.tier.featured .tier-cta:hover{background:#fff}
+.tier-fine{margin:12px 0 0;font-size:12px;line-height:1.5;color:rgba(243,238,226,.52)}
+.tiers-note{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 44px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(243,238,226,.18);font-size:13px;line-height:1.65;color:var(--cream-dim)}
+@media (min-width:820px){ .tiers-note{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.tiers-note strong{color:var(--cream);font-weight:500}
+.addon{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 44px;margin-top:30px;padding:24px clamp(18px,2.4vw,30px);border:1px solid rgba(243,238,226,.3);background:rgba(243,238,226,.045)}
+@media (min-width:820px){ .addon{grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);align-items:start} }
+.addon-kicker{margin:0;font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#DFA58A}
+.addon h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.02;letter-spacing:-.01em;margin:8px 0 6px;color:var(--cream)}
+.addon-sub{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.35;color:var(--cream-dim);margin:0}
+.addon-body p{margin:0 0 10px;font-size:13.5px;line-height:1.68;color:var(--cream)}
+.addon-body p strong{color:var(--cream);font-weight:500}
+.addon-body p:last-child{margin-bottom:0}
+.addon-body .addon-fine{font-size:12.5px;line-height:1.6;color:rgba(243,238,226,.62);padding-top:11px;border-top:1px solid rgba(243,238,226,.18)}
+
+/* ---------- 04 questions ---------- */
+.qa{border-top:1px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--rule)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:19px 0;font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.22;color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .plus{flex:0 0 auto;font-family:var(--sans);font-weight:300;font-size:24px;line-height:1;color:var(--ink-3);transition:transform .2s}
+.qa details[open] summary .plus{transform:rotate(45deg)}
+.qa details p{margin:0 0 22px;padding-right:clamp(0px,6vw,64px);max-width:62ch;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+.qa details p + p{margin-top:-8px}
+
+/* ---------- 05 request form ---------- */
+.request{background:var(--paper-lo);border-top:1px solid var(--ink);padding:clamp(62px,8.5vw,112px) 0}
+.sheet{background:var(--paper-hi);border:1px solid var(--ink);padding:clamp(22px,4vw,48px);max-width:960px;box-shadow:0 22px 54px -34px rgba(27,23,18,.4)}
+.sheet-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:28px;font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-2)}
+.sheet-top span:last-child{color:var(--seal)}
+.fs{border:0;margin:0;padding:26px 0;min-width:0;position:relative}
+.fs + .fs::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.fs:first-of-type{padding-top:0}
+.fs legend{padding:0;margin:0;font-family:var(--serif);font-size:clamp(23px,2.2vw,29px);line-height:1.12;color:var(--ink);letter-spacing:-.008em}
+.fs legend .qn{font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--seal);margin-right:12px;vertical-align:3px}
+.fhint{margin:5px 0 15px;font-size:13px;line-height:1.5;color:var(--ink-3)}
+
+.pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media (min-width:720px){ .pkgs{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.pkg{display:block;max-width:100%;cursor:pointer}
+.pkg input{position:absolute;opacity:0;pointer-events:none}
+.pkg-in{display:flex;flex-direction:column;height:100%;min-height:104px;padding:13px 14px 12px;border:1px solid var(--rule-strong);background:var(--paper);transition:background .15s,border-color .15s,color .15s}
+.pkg-in .pk-name{font-family:var(--serif);font-size:21px;line-height:1.02;letter-spacing:-.005em}
+.pkg-in .pk-sub{font-size:11.5px;line-height:1.4;color:var(--ink-3);margin-top:4px}
+.pkg-in .pk-price{margin-top:auto;padding-top:9px;font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--seal)}
+.pkg input:checked + .pkg-in{background:var(--ink);border-color:var(--ink);color:var(--paper-hi)}
+.pkg input:checked + .pkg-in .pk-sub{color:rgba(243,238,226,.68)}
+.pkg input:checked + .pkg-in .pk-price{color:#E0A88F}
+.pkg input:focus-visible + .pkg-in{outline:2px solid var(--ink);outline-offset:2px}
+
+.trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}
+@media (min-width:760px){ .trip-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.flabel{display:block;margin-bottom:7px;font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.flabel .opt{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:0;text-transform:none;color:var(--ink-3);margin-left:4px}
+.inp{
+  width:100%;height:48px;padding:0 13px;border:1px solid var(--rule-strong);border-radius:0;
+  background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.3;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.inp:focus{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.inp::placeholder{color:#9B927F;opacity:1}
+select.inp{
+  appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234B4438' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;
+}
+textarea.inp{height:auto;min-height:104px;padding:12px 13px;line-height:1.55;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{max-width:100%}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;max-width:100%;padding:10px 14px;border:1px solid var(--rule-strong);border-radius:999px;color:var(--ink-2);font-size:14px;line-height:1.3;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper-hi);font-weight:500}
+.chip input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.field-block{margin-top:13px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px 14px}
+@media (min-width:760px){ .contact-grid{grid-template-columns:1fr 1fr 1fr} }
+
+.form-error{display:none;margin:0 0 18px;padding:13px 15px;border:1px solid var(--seal);background:rgba(154,59,38,.07);color:var(--seal-soft);font-size:14px;font-weight:600;line-height:1.5}
+.form-error.show{display:block}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:4px}
+.btn-submit{
+  display:inline-flex;align-items:center;gap:18px;min-height:58px;padding:0 26px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper-hi);
+  font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:.02em;cursor:pointer;
+  transition:background .16s,color .16s;
+}
+.btn-submit .ar{font-family:var(--cond);font-size:19px;line-height:1}
+.btn-submit:hover:not(:disabled){background:#342B21}
+.btn-submit:disabled{opacity:.55;cursor:default}
+.submit-note{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:33em}
+.privacy{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;line-height:1.6;color:var(--ink-3)}
+
+/* ---------- thank-you modal ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(20,16,12,.58);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{position:relative;width:100%;max-width:540px;max-height:90vh;overflow:auto;background:var(--paper-hi);border:1px solid var(--ink);padding:clamp(26px,4.5vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.32);animation:modal-in .22s ease-out}
+@keyframes modal-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.modal .m-eyebrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin:0 0 20px;font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-2)}
+.modal .m-eyebrow span:last-child{color:var(--seal)}
+.modal h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,44px);line-height:1.02;letter-spacing:-.015em;margin:0 0 12px}
+.modal .m-lead{margin:0 0 20px;font-size:15px;line-height:1.68;color:var(--ink-2)}
+.modal .m-lead strong{color:var(--ink);font-weight:600}
+.m-summary{margin:0 0 22px;border-top:1px solid var(--ink)}
+.m-summary > div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.m-summary dt{font-family:var(--cond);font-size:11.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);flex:0 0 auto}
+.m-summary dd{margin:0;font-size:13.5px;line-height:1.45;text-align:right;color:var(--ink);font-weight:500}
+.m-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.m-close{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper-hi);font-family:var(--sans);font-size:13.5px;font-weight:500;cursor:pointer;transition:background .16s,color .16s}
+.m-close:hover{background:transparent;color:var(--ink)}
+.m-fine{margin:16px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3)}
+
+/* ---------- footer ---------- */
+footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;font-size:13px;line-height:1.7}
+.foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 40px;flex-wrap:wrap}
+.foot-brand{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1;color:var(--cream);text-decoration:none}
+.foot-brand small{display:block;margin-top:8px;font-family:var(--cond);font-size:12px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:var(--cream-dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot-links a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(243,238,226,.35);padding-bottom:1px}
+.foot-links a:hover{border-bottom-color:var(--cream)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:30px;padding-top:16px;border-top:1px solid rgba(243,238,226,.18);font-size:11.5px;color:rgba(243,238,226,.55)}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header><b>the salt miners</b><span>chef archive</span></header>
+<div class="grain" aria-hidden="true"></div>
 
-  <div class="hero">
-    <div class="eyebrow">chef archive, one by one</div>
-    <h1>맛집 대신<br>셰프를<span class="thin">저장하세요 👀</span></h1>
-    <p class="lead">숨은 실력자 셰프를 한 명씩 기록하고 있습니다.</p>
-    <p class="sub">다음 단계로, 그 셰프를 직접 만나는 작은 모임과 쿠킹클래스를 준비 중입니다. 어떤 셰프부터 만나고 싶은지 먼저 듣고, 그 응답을 근거로 섭외하려고 합니다.</p>
-    <div class="honest">첫 모임·쿠킹클래스의 셰프와 일정은 여러분의 응답을 보고 정하려고 합니다. 자리가 열리면 신청하신 분께 가장 먼저 알려드립니다.</div>
-    <a class="cta" href="#apply">1호 모임·쿠킹클래스 소식 먼저 받기</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="the salt miners — chef archive">
+      <b>the salt miners</b><span>Korea chef concierge</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#chefs">The chefs</a>
+      <a href="#how">How it works</a>
+      <a href="#menus">Menus</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="top-cta" href="#request">Plan my days</a>
   </div>
+</header>
 
-  <section id="apply">
-    <h2>어떤 셰프를<br>직접 만나고 싶나요?</h2>
-    <p class="desc">가게보다 사람을 먼저 봅니다. 지금까지 기록한 셰프 중 직접 만나고 싶은 셰프를 골라주세요. 30초면 됩니다.</p>
+<main>
 
-    <form id="waitlistForm" novalidate>
-      <fieldset id="voteFieldset">
-        <legend>1. 만나고 싶은 셰프</legend>
-        <p class="hint">여러 명 골라도 됩니다.</p>
-        <div class="cat-tabs" id="voteTabs" role="group" aria-label="만나고 싶은 셰프 카테고리">
-          <button type="button" class="cat-tab" data-filter="전체" aria-pressed="true">전체<span class="n" hidden></span></button>
-          <button type="button" class="cat-tab" data-filter="한식" aria-pressed="false">한식<span class="n" hidden></span></button>
-          <button type="button" class="cat-tab" data-filter="양식" aria-pressed="false">양식<span class="n" hidden></span></button>
-          <button type="button" class="cat-tab" data-filter="디저트" aria-pressed="false">디저트<span class="n" hidden></span></button>
-          <button type="button" class="cat-tab" data-filter="아시안" aria-pressed="false">아시안<span class="n" hidden></span></button>
-          <button type="button" class="cat-tab" data-filter="음료(주류)" aria-pressed="false">음료(주류)<span class="n" hidden></span></button>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Korea chef concierge · 100% remote</p>
+        <h1 id="heroTitle">The tables of the chefs <em>we’ve introduced.</em></h1>
+        <p class="lead">We’ve spent the past year introducing Korea’s small kitchens, one chef at a time — 001 through 008. Their counters seat a dozen, their tables go by Korean phone call or Naver, and their menus are written in the chef’s own language. <strong>We build your eating days around those chefs, anywhere in Korea — and get you the seat.</strong></p>
+        <div class="hero-actions">
+          <a class="btn-dark" href="#request">Plan my chef days <span class="ar" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="#menus">Read the menus <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="chips" id="voteChips">
-          <label class="chip" data-cat="한식"><input type="checkbox" name="chef" value="001 이정혁" data-name="이정혁"><span>001 이정혁 <em class="menu">· 평양냉면</em><i class="cat">한식</i></span></label>
-          <label class="chip" data-cat="양식"><input type="checkbox" name="chef" value="002 김남태" data-name="김남태"><span>002 김남태 <em class="menu">· 수제소시지</em><i class="cat">양식</i></span></label>
-          <label class="chip" data-cat="디저트"><input type="checkbox" name="chef" value="003 원강효" data-name="원강효"><span>003 원강효 <em class="menu">· 꿀요거트</em><i class="cat">디저트</i></span></label>
-          <label class="chip" data-cat="아시안"><input type="checkbox" name="chef" value="004 고준필" data-name="고준필"><span>004 고준필 <em class="menu">· 비후카츠</em><i class="cat">아시안</i></span></label>
-          <label class="chip" data-cat="음료(주류)"><input type="checkbox" name="chef" value="005 우희열" data-name="우희열"><span>005 우희열 <em class="menu">· 한산소곡주</em><i class="cat">음료(주류)</i></span></label>
-          <label class="chip" data-cat="한식"><input type="checkbox" name="chef" value="006 신동훈" data-name="신동훈"><span>006 신동훈 <em class="menu">· 들깨미역국</em><i class="cat">한식</i></span></label>
-          <label class="chip" data-cat="양식"><input type="checkbox" name="chef" value="007 차호진·박주영" data-name="차호진·박주영"><span>007 차호진·박주영 <em class="menu">· 호두도우 피자</em><i class="cat">양식</i></span></label>
-          <label class="chip" data-cat="디저트"><input type="checkbox" name="chef" value="008 우문식" data-name="우문식"><span>008 우문식 <em class="menu">· 문식빵</em><i class="cat">디저트</i></span></label>
-          <label class="chip always" data-cat="all" data-always="true"><input type="checkbox" name="chef" value="아직 없음·소식만" data-name="아직 없음, 소식만"><span>아직 없음, 소식만</span></label>
+        <p class="hero-fine">Flat fee per trip<i>·</i>No payment until we confirm your tables<i>·</i>Reply within 24 hours, Seoul time</p>
+      </div>
+
+      <aside class="slip" aria-hidden="true">
+        <div class="slip-top"><span>Table slip</span><span>No. 0012</span></div>
+        <div class="slip-room">12-seat chef bar<em>Euljiro 3-ga · Seoul</em></div>
+        <dl class="slip-rows">
+          <div><dt>Night</dt><dd>Friday · 19:30</dd></div>
+          <div><dt>Party</dt><dd>2 · counter</dd></div>
+          <div><dt>Note</dt><dd>No shellfish. One bottle to share.</dd></div>
+          <div><dt>Called</dt><dd>15:40 KST — by phone</dd></div>
+          <div><dt>Confirmed</dt><dd>15:52 KST</dd></div>
+        </dl>
+        <div class="slip-bottom">
+          <span class="slip-by">Held under your name.<br>A chef from our archive.</span>
+          <span class="slip-stamp">Booked<br>by phone</span>
         </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>2. 어떤 형식이 좋나요?</legend>
-        <p class="hint">가장 끌리는 하나를 골라주세요.</p>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="format" value="셰프 1인의 단독 시그니처 테이블"><span>셰프 1인의 단독 시그니처 테이블</span></label>
-          <label class="chip"><input type="radio" name="format" value="여러 셰프를 하나의 테마로 엮는 콜라보 모임"><span>여러 셰프를 하나의 테마로 엮는 콜라보 모임</span></label>
-          <label class="chip"><input type="radio" name="format" value="전통주·음식 장인 페어링 나이트"><span>전통주·음식 장인 페어링 나이트</span></label>
-          <label class="chip"><input type="radio" name="format" value="소규모 오픈 키친 쿠킹클래스"><span>소규모 오픈 키친 쿠킹클래스</span></label>
-          <label class="chip"><input type="radio" name="format" value="기타 (직접 입력)"><span>기타 (직접 입력)</span></label>
-        </div>
-        <div class="other-wrap" id="formatOtherWrap" hidden>
-          <label class="other-label" for="formatOther">어떤 형식을 생각하고 있나요?</label>
-          <input type="text" id="formatOther" name="formatOther" autocomplete="off" maxlength="200" placeholder="예: 주말 낮 브런치 토크, 밀키트 구독 등">
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>3. 소식 받을 연락처</legend>
-        <p class="hint">메일 혹은 전화번호를 남겨주세요.</p>
-        <input type="text" name="contact" autocomplete="off" placeholder="메일 혹은 전화번호">
-      </fieldset>
-
-      <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
-      <button type="submit" id="submitBtn">첫 소식 먼저 받기</button>
-      <p class="privacy">남겨주신 연락처는 모임·쿠킹클래스 소식에만 씁니다.</p>
-    </form>
-
-    <div class="done" id="done" role="status">
-      <h3>신청 완료 👀</h3>
-      <p id="doneText">첫 모임·쿠킹클래스가 확정되면 가장 먼저 알려드릴게요.</p>
+      </aside>
     </div>
   </section>
 
-  <footer>
-    the salt miners | chef archive<br>
-    소금처럼 빛나는 숨은 실력자 셰프를 캡니다.
-  </footer>
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>Chefs we’ve introduced</span><i>✳</i><span>Chef counters</span><i>✳</i><span>40-year noodle houses</span><i>✳</i><span>Han-sik tables</span><i>✳</i><span>Late-night bars</span><i>✳</i><span>Natural wine</span><i>✳</i><span>Market stalls</span><i>✳</i><span>No tours · no commission</span><i>✳</i>
+      </div>
+      <div class="ticker-group">
+        <span>Chefs we’ve introduced</span><i>✳</i><span>Chef counters</span><i>✳</i><span>40-year noodle houses</span><i>✳</i><span>Han-sik tables</span><i>✳</i><span>Late-night bars</span><i>✳</i><span>Natural wine</span><i>✳</i><span>Market stalls</span><i>✳</i><span>No tours · no commission</span><i>✳</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 THE CHEFS / WHY US ============ -->
+  <section class="sec" id="chefs" aria-labelledby="chefsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label"><span>01</span> The tables</p>
+        <h2 id="chefsTitle">The chefs we’ve been <em>introducing.</em></h2>
+        <p class="sec-lede">For the last year, The Salt Miners has introduced Korea’s chefs one at a time — their kitchens, their philosophy, their tables. This is how you sit at one.</p>
+      </div>
+
+      <div class="gap-cols">
+        <p>Korea’s most interesting meals are not served in big rooms. They are cooked in <strong>12-seat counters and small kitchens</strong> where the chef plates every dish themselves — places that book by a Korean phone call, a Naver reservation or a waiting list, and write their menu in their own language. For a visitor, the food is close and the door is hard.</p>
+        <p>We’re not a booking widget, a tour or a guide. We don’t walk with you, hold your hand or ride with you. We’re an editorial team that has spent the past year meeting and writing about Korea’s chefs — the salt miners’ chef archive, <strong>001 through 008</strong>. You tell us your trip; we match the chefs to your days, make the call in Korean, and write each table down in plain English before you land.</p>
+      </div>
+
+      <div class="points">
+        <article class="point">
+          <span class="no">01 —</span>
+          <h3>The chefs, not a list.</h3>
+          <p>We start from who is cooking. Every table on your route comes from the chefs we’ve met and written about — their counters, their bars and the rooms they send friends to. No algorithm’s top 40.</p>
+        </article>
+        <article class="point">
+          <span class="no">02 —</span>
+          <h3>A route, not a list.</h3>
+          <p>Six to eight stops matched to your dates, budget, appetite and stamina — sequenced by neighbourhood and hour. No crossing the city twice for lunch. No two heavy dinners in a row. No tourist-hour queues.</p>
+        </article>
+        <article class="point">
+          <span class="no">03 —</span>
+          <h3>The menu, decoded.</h3>
+          <p>What to order at the counter, and how to say it. What the chef expects you to drink with it. A plain-English card for each stop: the chef’s story, the signatures, what to skip, the pairing, and the Korean words for “no shellfish.”</p>
+        </article>
+      </div>
+
+      <p class="pull">Every recommendation is paid for by you and no one else — we take no commission from the restaurants.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 HOW IT WORKS ============ -->
+  <section class="sec" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label"><span>02</span> How it works</p>
+        <h2 id="howTitle">From first message to <em>first bite.</em></h2>
+        <p class="sec-lede">Four steps, all done remotely before your flight lands. You never have to call a restaurant in Korea — or speak a word of Korean.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-no" aria-hidden="true">01</div>
+          <h3>Tell us your trip</h3>
+          <p>Two minutes on the form: dates, party, neighbourhood, appetite, anything you can’t eat — and how much you’d like to spend on dinner.</p>
+        </article>
+        <article class="step">
+          <div class="step-no" aria-hidden="true">02</div>
+          <h3>We match the chefs</h3>
+          <p>We pair the chefs and rooms to your days — your taste, budget and pace — then check who is open that week, not just what’s trending.</p>
+        </article>
+        <article class="step">
+          <div class="step-no" aria-hidden="true">03</div>
+          <h3>We call the rooms</h3>
+          <p>We speak Korean, book by phone or Naver, wait out the waiting lists, and hold each table under your name. You get one written confirmation per reservation.</p>
+        </article>
+        <article class="step">
+          <div class="step-no" aria-hidden="true">04</div>
+          <h3>You land and eat</h3>
+          <p>Every stop on one map, every confirmation in one place — each chef’s story and menu spelled out in English, with what to order and what to drink.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 MENUS / PACKAGES ============ -->
+  <section class="menus" id="menus" aria-labelledby="menusTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label"><span>03</span> The menus</p>
+        <h2 id="menusTitle">Three ways to <em>eat with Korea’s chefs.</em></h2>
+        <p class="sec-lede">Flat fee per trip, paid once your tables are confirmed. You pay the chefs directly for food and drink — we take no commission from them.</p>
+      </div>
+
+      <div class="tiers">
+        <article class="tier">
+          <div class="tier-kicker"><span>1 Day</span></div>
+          <h3 class="tier-name">A Day with Korea’s Chefs</h3>
+          <p class="tier-sub">For one perfect eating day built around a chef’s counter.</p>
+          <p class="tier-price">$25 <span>flat · per trip</span></p>
+          <ul>
+            <li>A full day designed around the chefs we’ve introduced: lunch, dinner and a late-night bar</li>
+            <li>Reservations for 1–2 key chef rooms, held under your name</li>
+            <li>Each chef’s story and an English ordering card: what to order, how to say it, what to drink</li>
+            <li>Naver Map route for the day, from stop to stop</li>
+            <li>One itinerary revision before you fly</li>
+          </ul>
+          <button type="button" class="tier-cta" data-pkg="oneday">Plan my day <span class="ar" aria-hidden="true">→</span></button>
+          <p class="tier-fine">Subject to the chefs’ availability that week.</p>
+        </article>
+
+        <article class="tier featured">
+          <div class="tier-kicker"><span>3 Days</span><span class="tag">Most requested</span></div>
+          <h3 class="tier-name">3-Day Chef Route</h3>
+          <p class="tier-sub">For a three-day trip built around eating.</p>
+          <p class="tier-price">$49 <span>flat · per trip</span></p>
+          <ul>
+            <li>A three-day route around the chefs and local rooms we’ve introduced: 6–8 stops matched to your taste, budget and pace</li>
+            <li>Up to 3 chef-room reservations by phone or Naver, held in your name</li>
+            <li>Each chef’s story plus menu and pairing notes: what to order, what to drink, how to ask</li>
+            <li>Two backup rooms for each day, for when plans shift</li>
+            <li>Naver Map links for every stop, sequenced by neighbourhood and hour</li>
+            <li>One revision round by email before you fly</li>
+          </ul>
+          <button type="button" class="tier-cta" data-pkg="threedays">Build my three days <span class="ar" aria-hidden="true">→</span></button>
+          <p class="tier-fine">Best booked two to three weeks ahead.</p>
+        </article>
+
+        <article class="tier">
+          <div class="tier-kicker"><span>5–7 Days</span></div>
+          <h3 class="tier-name">Full Week Chef Concierge</h3>
+          <p class="tier-sub">For a stay of five to seven days — arrival to the last nightcap.</p>
+          <p class="tier-price">$89 <span>flat · per trip</span></p>
+          <ul>
+            <li>Up to 7 days of Korea eating designed around our chefs: three meals a day plus bars, cafés and market stops</li>
+            <li>Up to 6 chef-room and local-bar reservations</li>
+            <li>Rebooking handled for you if your plans change — by email or message</li>
+            <li>One special night planned and booked: birthday, anniversary, celebration</li>
+            <li>Each stop’s chef story and an English ordering card</li>
+            <li>Priority replies during daytime in Korea (KST)</li>
+          </ul>
+          <button type="button" class="tier-cta" data-pkg="fullweek">Ask for the whole week <span class="ar" aria-hidden="true">→</span></button>
+          <p class="tier-fine">Limited trips taken each week.</p>
+        </article>
+      </div>
+
+      <aside class="addon" aria-labelledby="addonTitle">
+        <div class="addon-head">
+          <p class="addon-kicker">Add-on · Optional</p>
+          <h3 id="addonTitle">Hotel Pantry Delivery</h3>
+          <p class="addon-sub">The chefs’ own shelves, sent to your room.</p>
+        </div>
+        <div class="addon-body">
+          <p><strong>Chef pantry delivery (add-on).</strong> Some of the best things our chefs make aren’t served at a table. Their Smart Stores sell seasonings, <em>jang</em> (fermented sauces), handmade sausages, cured meats and traditional liquor — but ordering takes a Korean phone number, Korean ID verification and a Korean card, which is where most visitors get stuck. <strong>We order it for you</strong> from the chef’s own store — no stock kept on our side — and have it delivered to your hotel or Airbnb anywhere in Korea (hotels &amp; Airbnbs nationwide), timed to your check-in date.</p>
+          <p><strong>Enjoy it in Korea, not at home.</strong> Cured meats and alcohol can’t be taken out of Korea or shipped internationally. Plan to enjoy sausages, cured meats and traditional liquor at your hotel or Airbnb during your stay; light seasonings and shelf-stable jars are the ones to bring home.</p>
+          <p class="addon-fine">Tick the box on the request form — “Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb” — and we’ll quote the items and delivery in our reply. Nothing is paid here.</p>
+        </div>
+      </aside>
+
+      <div class="tiers-note">
+        <p><strong>Not sure which fits?</strong> Pick “Not sure yet” on the form and we’ll suggest the right one from your dates and appetite — no obligation.</p>
+        <p><strong>Groups of five or more, or a business dinner?</strong> Mention it in the form and we’ll quote it separately.</p>
+        <p><strong>No live chat during your stay.</strong> Changes on the Full Week plan are handled by email or message — the route and cards you land with are written so you don’t need us at the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 QUESTIONS ============ -->
+  <section class="sec" id="questions" aria-labelledby="qaTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label"><span>04</span> Questions</p>
+        <h2 id="qaTitle">Before you <em>ask.</em></h2>
+        <p class="sec-lede">The honest answers — the same ones we’d give you over a drink.</p>
+      </div>
+
+      <div class="qa">
+        <details open>
+          <summary>Why can’t I just book these places myself? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>You can — if you read Korean, hold a Korean phone number, and already know which chef is worth your night. Many of our tables go by a Korean phone call or a Naver reservation, some through a waiting list, and the most interesting menus are written in the chef’s own language. Knowing who is cooking, what to order and how the day fits together is the other half. That’s the work we do.</p>
+        </details>
+        <details>
+          <summary>How do you choose the chefs? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>We’ve spent the past year meeting and writing about Korea’s small kitchens one chef at a time, 001 through 008. Every table we send you to comes from that archive, or from the rooms those chefs would send a friend to — not from a trending list.</p>
+        </details>
+        <details>
+          <summary>Do you come with us? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>No. Every service is 100% remote. You get reservations in your name, a route, and written guidance; the night is yours alone.</p>
+        </details>
+        <details>
+          <summary>What if a restaurant is full? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>We only confirm a table once the room confirms it. If a first choice is full, we offer the backup rooms we already shortlisted for you — and on the 3-Day and Full Week plans, every day has alternatives.</p>
+        </details>
+        <details>
+          <summary>Is any of this paid to the restaurants? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>No. You pay our flat fee for the planning and the calls, then pay restaurants directly for your food and drinks. We take no commission or referral fee from any room we recommend.</p>
+        </details>
+        <details>
+          <summary>I have allergies or a strict diet. <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Tell us on the form. Every route is built around your restrictions, and we write the key phrases in Korean so you can show the staff — along with what to order safely.</p>
+        </details>
+        <details>
+          <summary>Can you send chef pantry products to my hotel? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Yes — that’s our <strong>Hotel Pantry Delivery (Add-on)</strong>. Many of the chefs we’ve introduced sell seasonings, <em>jang</em> (fermented sauces), handmade sausages, cured meats and traditional liquor on their own Smart Stores, but ordering needs Korean phone verification and a Korean card. We order it from the chef’s own store — no stock kept on our side — and have it delivered to your hotel or Airbnb anywhere in Korea (hotels &amp; Airbnbs nationwide — Seoul, Busan, Jeju, Gyeongju, Gangneung or beyond), timed to your check-in date. One thing to know: cured meats and alcohol cannot be taken out of Korea or shipped internationally, so enjoy those during your stay and bring home the shelf-stable seasonings and sauces. Tick the add-on box on the form and we’ll quote the items and delivery with our reply.</p>
+        </details>
+        <details>
+          <summary>How far in advance should I book? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Two to three weeks is ideal for chef counters and counter seats. We can move in 72 hours for simpler requests, if the rooms still have space.</p>
+        </details>
+        <details>
+          <summary>Can I reach you during my trip? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>On the Full Week plan we rebook by email or message if your plans change. We don’t run a live chat line during your stay — the route and the ordering cards you get before you fly are written so you can eat the whole trip without us.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 REQUEST ============ -->
+  <section class="request" id="request" aria-labelledby="requestTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label"><span>05</span> Request</p>
+        <h2 id="requestTitle">Request your <em>days.</em></h2>
+        <p class="sec-lede">About two minutes. We’ll reply within 24 hours, Seoul time, with which chefs are free that week and the next step. No payment is taken here — you pay only once we’ve confirmed your tables.</p>
+      </div>
+
+      <form class="sheet" id="requestForm" novalidate>
+        <div class="sheet-top"><span>Request slip — Korea</span><span>No payment now</span></div>
+
+        <fieldset class="fs">
+          <legend><span class="qn">01</span>Which plan?</legend>
+          <p class="fhint">One fee per trip. Pick “Not sure yet” if you’d like a suggestion.</p>
+          <div class="pkgs" role="radiogroup" aria-label="Plan">
+            <label class="pkg">
+              <input type="radio" name="package" value="oneday" data-label="1 Day — A Day with Korea’s Chefs" data-price="$25">
+              <span class="pkg-in"><span class="pk-name">1 Day</span><span class="pk-sub">A day of chef counters + 1–2 tables</span><span class="pk-price">$25</span></span>
+            </label>
+            <label class="pkg">
+              <input type="radio" name="package" value="threedays" data-label="3 Days — 3-Day Chef Route" data-price="$49">
+              <span class="pkg-in"><span class="pk-name">3 Days</span><span class="pk-sub">3-day chef route + up to 3 tables</span><span class="pk-price">$49</span></span>
+            </label>
+            <label class="pkg">
+              <input type="radio" name="package" value="fullweek" data-label="5–7 Days — Full Week Chef Concierge" data-price="$89">
+              <span class="pkg-in"><span class="pk-name">5–7 Days</span><span class="pk-sub">Full week + up to 6 tables</span><span class="pk-price">$89</span></span>
+            </label>
+            <label class="pkg">
+              <input type="radio" name="package" value="unsure" data-label="Not sure yet — advise me" data-price="">
+              <span class="pkg-in"><span class="pk-name">Not sure yet</span><span class="pk-sub">Advise me from my dates</span><span class="pk-price">Let’s talk</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">02</span>Your trip</legend>
+          <p class="fhint">Best-guess dates are fine if you haven’t booked flights yet.</p>
+          <div class="trip-grid">
+            <div>
+              <label class="flabel" for="arrival">Arrival</label>
+              <input class="inp" type="date" id="arrival" name="arrival" required>
+            </div>
+            <div>
+              <label class="flabel" for="departure">Departure</label>
+              <input class="inp" type="date" id="departure" name="departure" required>
+            </div>
+            <div>
+              <label class="flabel" for="party">Party size</label>
+              <select class="inp" id="party" name="party" required>
+                <option value="">Select</option>
+                <option value="1 guest">1 guest</option>
+                <option value="2 guests">2 guests</option>
+                <option value="3 guests">3 guests</option>
+                <option value="4 guests">4 guests</option>
+                <option value="5 guests">5 guests</option>
+                <option value="6 or more">6 or more</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel" for="budget">Dinner budget <span class="opt">optional</span></label>
+              <select class="inp" id="budget" name="budget">
+                <option value="">Select · per person</option>
+                <option value="Under ₩30,000">Under ₩30,000</option>
+                <option value="₩30,000 – ₩70,000">₩30,000 – ₩70,000</option>
+                <option value="₩70,000 – ₩150,000">₩70,000 – ₩150,000</option>
+                <option value="₩150,000 and up">₩150,000 and up</option>
+                <option value="No limit">No limit</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">03</span>Where in Korea?</legend>
+          <p class="fhint">Pick the cities you’ll be visiting — anywhere in Korea is welcome (Seoul, Busan, Jeju, Gyeongju, Gangneung &amp; beyond). Leave it blank if you haven’t decided yet.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="area" value="Seoul"><span>Seoul</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Busan"><span>Busan</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Jeju"><span>Jeju</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Gyeongju"><span>Gyeongju</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Gangneung"><span>Gangneung</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Jeonju"><span>Jeonju</span></label>
+            <label class="chip"><input type="checkbox" name="area" value="Other city"><span>Other city</span></label>
+          </div>
+          <div class="field-block">
+            <label class="flabel" for="areaNotes">City, neighborhood, or hotel / Airbnb <span class="opt">optional</span></label>
+            <input class="inp" type="text" id="areaNotes" name="areaNotes" autocomplete="off" placeholder="e.g. L7 Myeongdong, Haeundae in Busan, an Airbnb in Jeju">
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">04</span>Your appetite</legend>
+          <p class="fhint">What do you love to eat — or really want to try while you’re here?</p>
+          <label class="flabel" for="love">Food you love or want to try <span class="opt">optional</span></label>
+          <input class="inp" type="text" id="love" name="love" autocomplete="off" placeholder="e.g. Hand-pulled noodles, charcoal BBQ, natural wine, spicy stews">
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">05</span>Anything you can’t eat</legend>
+          <p class="fhint">Pick all that apply. We write the key phrases in Korean for the restaurant.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="diet" value="No pork"><span>No pork</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="No beef"><span>No beef</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="No shellfish"><span>No shellfish</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="No seafood"><span>No seafood</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Nut allergy"><span>Nut allergy</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Vegetarian"><span>Vegetarian</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Vegan"><span>Vegan</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Gluten-free"><span>Gluten-free</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Halal"><span>Halal</span></label>
+          </div>
+          <div class="field-block">
+            <label class="flabel" for="dietNotes">Other allergies or dietary notes <span class="opt">optional</span></label>
+            <input class="inp" type="text" id="dietNotes" name="dietNotes" autocomplete="off" placeholder="e.g. Mild shellfish allergy — no shellfish broth either">
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">06</span>Hotel Pantry Delivery (Add-on)</legend>
+          <p class="fhint">Optional. Chef-pantry items from the chefs’ own Smart Stores — seasonings, jang, handmade sausages, cured meats, traditional liquor — ordered for you (no stock kept on our side) and delivered to your hotel or Airbnb anywhere in Korea, timed to your check-in. Cured meats and alcohol can’t leave Korea; enjoy them during your stay. We’ll quote the items and delivery in our reply.</p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="pantry" name="pantry" value="Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb"><span>Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">07</span>Where to reply</legend>
+          <p class="fhint">Leave an email, a WhatsApp number, or both. We reply within 24 hours, Seoul time.</p>
+          <div class="contact-grid">
+            <div>
+              <label class="flabel" for="name">Name <span class="opt">optional</span></label>
+              <input class="inp" type="text" id="name" name="name" autocomplete="name" placeholder="First name is fine">
+            </div>
+            <div>
+              <label class="flabel" for="email">Email</label>
+              <input class="inp" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
+            </div>
+            <div>
+              <label class="flabel" for="whatsapp">WhatsApp</label>
+              <input class="inp" type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+1 415 555 0132">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><span class="qn">08</span>Anything else?</legend>
+          <p class="fhint">An occasion, a must-do, a question — tell us here.</p>
+          <label class="flabel" for="notes">Notes <span class="opt">optional</span></label>
+          <textarea class="inp" id="notes" name="notes" placeholder="e.g. It’s my partner’s birthday on the second night; we’d love one splurge dinner and lots of small, busy places."></textarea>
+        </fieldset>
+
+        <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-submit" id="submitBtn">Send my request <span class="ar" aria-hidden="true">→</span></button>
+          <p class="submit-note">No payment is taken here. We only charge after we’ve confirmed your tables — and if we can’t find a table, there’s nothing to pay.</p>
+        </div>
+        <p class="privacy">Your details are used only to plan this trip and are never sold or shared beyond the reservations you ask us to make.</p>
+      </form>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="foot-brand" href="index.html">the salt miners<small>Korea chef table concierge · chef archive 001–008</small></a>
+      <div class="foot-links">
+        <a href="https://instagram.com/thesaltminers" target="_blank" rel="noopener">Instagram @thesaltminers</a>
+        <a href="#menus">Menus</a>
+        <a href="#request">Plan my days</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 the salt miners · Republic of Korea · Replies in English · KST (UTC+9)</span>
+      <span>100% remote · No tours, no guides, no commission from restaurants</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ THANK-YOU MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="thanksModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalLead">
+    <p class="m-eyebrow"><span>Request received</span><span>No payment taken</span></p>
+    <h3 id="modalTitle" tabindex="-1">Thank you — we have your trip.</h3>
+    <p class="m-lead" id="modalLead">Your request has been received. We’ll reply to <strong id="modalContact">your contact</strong> within 24 hours (Seoul time) with which chefs are free that week and the next step. Nothing is charged until your tables are confirmed.</p>
+    <dl class="m-summary" id="modalSummary"></dl>
+    <div class="m-actions">
+      <button type="button" class="m-close" id="modalClose">Back to the page</button>
+    </div>
+    <p class="m-fine">Didn’t get a reply in a day? Check your spam folder, or send us a note on Instagram @thesaltminers.</p>
+  </div>
+</div>
+
 <script>
 (function(){
-  const FORM_ACTION='https://docs.google.com/forms/d/e/1FAIpQLSe37j7RKRNH81KUG09YMpc4zStr9fqkxpdfEIHFRIbg3bkcUA/formResponse';
-  const ENTRY={chef:'entry.1381432764',format:'entry.799022361',formatOther:'entry.272237439',contact:'entry.238855420'};
-  const OTHER_FORMAT='기타 (직접 입력)';
-  const form=document.getElementById('waitlistForm');
-  const errorEl=document.getElementById('formError');
-  const submitBtn=document.getElementById('submitBtn');
-  const done=document.getElementById('done');
-  const doneText=document.getElementById('doneText');
-  const submitLabel=submitBtn.textContent;
+  'use strict';
 
-  function showError(msg,focusEl){
-    errorEl.textContent=msg;
+  /* Google Form — “The Salt Miners — Korea Chef Concierge Request” (aliheexx35@gmail.com) */
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdhr56rvkeOz-OvJ22L8GwvXpcYlT5Jtc7FEP7pkJVdVNfc1w/formResponse';
+  var ENTRY = {
+    plan: 'entry.699037711',
+    dates: 'entry.1633190235',
+    partyBudget: 'entry.106462236',
+    areas: 'entry.1755077524',
+    areaNotes: 'entry.207676791',
+    love: 'entry.565396447',
+    diet: 'entry.1285681982',
+    dietNotes: 'entry.1480300594',
+    pantry: 'entry.168934784',
+    name: 'entry.687420441',
+    contact: 'entry.1777287000',
+    notes: 'entry.1522453067'
+  };
+  var PANTRY_LABEL = 'Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb';
+  /* Google Form radio options must match exactly (the on-page data-label omits the price) */
+  var PLAN_OPTIONS = {
+    oneday: '1 Day — A Day with Korea’s Chefs ($25)',
+    threedays: '3 Days — 3-Day Chef Route ($49)',
+    fullweek: '5–7 Days — Full Week Chef Concierge ($89)',
+    unsure: 'Not sure yet — advise me'
+  };
+
+  var form = document.getElementById('requestForm');
+  var errorEl = document.getElementById('formError');
+  var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = submitBtn.innerHTML;
+  var backdrop = document.getElementById('modalBackdrop');
+  var modal = document.getElementById('thanksModal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalClose = document.getElementById('modalClose');
+  var modalContact = document.getElementById('modalContact');
+  var modalSummary = document.getElementById('modalSummary');
+  var lastFocus = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- error helpers ---------- */
+  function showError(msg, focusEl){
+    errorEl.textContent = msg;
     errorEl.classList.add('show');
-    if(focusEl&&focusEl.focus)focusEl.focus();
-    errorEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+    if(focusEl && focusEl.focus){
+      try{ focusEl.focus({preventScroll:true}); }catch(_){ focusEl.focus(); }
+    }
+    errorEl.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'center'});
   }
   function clearError(){
     errorEl.classList.remove('show');
-    errorEl.textContent='';
+    errorEl.textContent = '';
   }
-  form.addEventListener('input',clearError);
-  form.addEventListener('change',clearError);
+  form.addEventListener('input', clearError);
+  form.addEventListener('change', clearError);
 
-  // Category filter tabs. Switching tabs only hides/shows items, so checked
-  // checkboxes in other categories keep their state.
-  function initFilter(tabsRoot,itemRoot){
-    const tabs=[...tabsRoot.querySelectorAll('.cat-tab')];
-    const items=[...itemRoot.querySelectorAll('[data-cat]')];
-    function refreshCounts(){
-      const checked=[...itemRoot.querySelectorAll('input[name=chef]:checked')].map(function(x){return x.closest('[data-cat]');});
-      tabs.forEach(function(tab){
-        const f=tab.dataset.filter;
-        const n=f==='전체'?checked.length:checked.filter(function(x){return x&&x.dataset.cat===f;}).length;
-        const badge=tab.querySelector('.n');
-        if(badge){badge.hidden=n===0;badge.textContent=n;}
-      });
-    }
-    tabs.forEach(function(tab){
-      tab.addEventListener('click',function(){
-        const f=tab.dataset.filter;
-        tabs.forEach(function(t){t.setAttribute('aria-pressed',t===tab?'true':'false');});
-        items.forEach(function(el){
-          el.hidden=!(f==='전체'||el.dataset.cat===f||el.dataset.always==='true');
-        });
-        refreshCounts();
-      });
-    });
-    refreshCounts();
-    return refreshCounts;
+  /* ---------- date sanity ---------- */
+  var arrival = document.getElementById('arrival');
+  var departure = document.getElementById('departure');
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   }
-  const refreshVoteCounts=initFilter(document.getElementById('voteTabs'),document.getElementById('voteChips'));
-
-  const formatOtherWrap=document.getElementById('formatOtherWrap');
-  const formatOtherInput=document.getElementById('formatOther');
-  function chosenFormat(){
-    const el=form.querySelector('input[name=format]:checked');
-    return el?el.value:'';
-  }
-  function syncFormatOther(){
-    formatOtherWrap.hidden=chosenFormat()!==OTHER_FORMAT;
-  }
-  form.addEventListener('change',function(e){
-    if(e.target&&e.target.name==='chef') refreshVoteCounts();
-    if(e.target&&e.target.name==='format'){
-      syncFormatOther();
-      if(e.target.value===OTHER_FORMAT) formatOtherInput.focus();
-    }
+  var today = todayISO();
+  arrival.min = today;
+  departure.min = today;
+  arrival.addEventListener('change', function(){
+    if(arrival.value){ departure.min = arrival.value; }
+    if(departure.value && arrival.value && departure.value < arrival.value){ departure.value = ''; }
   });
-  syncFormatOther();
 
-  function showDone(chefNames,contact){
-    doneText.textContent=chefNames.join(', ')+' 선택을 확인했어요. 첫 자리가 확정되면 '+contact+'로 먼저 알려드릴게요.';
-    form.style.display='none';
-    done.classList.add('show');
-    done.scrollIntoView({behavior:'smooth',block:'center'});
-  }
-
-  async function withTimeout(promise,ms){
-    let timer;
-    const timeout=new Promise(function(_,reject){
-      timer=setTimeout(function(){reject(new Error('timeout'));},ms);
+  /* ---------- tier buttons pre-select the package and scroll ---------- */
+  document.querySelectorAll('.tier-cta[data-pkg]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var input = form.querySelector('input[name="package"][value="' + btn.dataset.pkg + '"]');
+      if(input){
+        input.checked = true;
+        input.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+      document.getElementById('request').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
     });
-    try{return await Promise.race([promise,timeout]);}
-    finally{clearTimeout(timer);}
-  }
+  });
 
-  // In the Pickle mini-app the page reaches only its own backend (api/...).
-  async function submitToBackend(payload){
-    const res=await withTimeout(fetch('api/submit',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    }),9500);
-    let data=null;
-    try{data=await res.json();}catch(_){}
-    if(res.ok&&data&&data.ok) return {sent:true};
-    if(data&&data.ok===false&&data.error) return {sent:false,message:data.error};
-    return {sent:false};
+  /* ---------- modal ---------- */
+  function addSummaryRow(label, value){
+    var row = document.createElement('div');
+    var dt = document.createElement('dt');
+    var dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = value;
+    row.appendChild(dt);
+    row.appendChild(dd);
+    modalSummary.appendChild(row);
   }
-
-  // On ordinary web hosting (Netlify Drop, GitHub Pages, ...) the page posts
-  // straight to the Google Form; the response is opaque, so only a network
-  // failure rejects.
-  async function submitToGoogle(payload){
-    const params=new URLSearchParams();
-    payload.chefs.forEach(function(c){params.append(ENTRY.chef,c);});
-    if(payload.format) params.append(ENTRY.format,payload.format);
-    if(payload.formatOther) params.append(ENTRY.formatOther,payload.formatOther);
-    params.append(ENTRY.contact,payload.contact);
-    await withTimeout(fetch(FORM_ACTION,{method:'POST',mode:'no-cors',body:params}),12000);
+  function prettyDate(iso){
+    if(!iso) return '';
+    var parts = iso.split('-');
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
   }
+  function openModal(payload){
+    modalContact.textContent = payload.contactLabel;
+    modalSummary.innerHTML = '';
+    addSummaryRow('Plan', payload.packageLabel + (payload.price ? ' · ' + payload.price : ''));
+    addSummaryRow('Dates', payload.arrival ? prettyDate(payload.arrival) + ' — ' + prettyDate(payload.departure) : '');
+    addSummaryRow('Party', payload.party);
+    addSummaryRow('Based in', payload.basedIn || 'Not decided yet');
+    if(payload.diet.length) addSummaryRow('Can’t eat', payload.diet.join(', '));
+    if(payload.pantry) addSummaryRow('Pantry delivery', 'Interested — quote in reply');
+    addSummaryRow('Reply to', payload.contactLabel);
 
-  async function send(payload){
-    // The Pickle app sets window.initialData when the mini-app's backend answers.
-    if(typeof window.initialData!=='undefined'){
-      try{
-        const backend=await submitToBackend(payload);
-        if(backend.sent) return {sent:true};
-        if(backend.message) return backend;
-      }catch(_){}
-      try{await submitToGoogle(payload);return {sent:true};}catch(_){}
-      return {sent:false};
+    lastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.body.classList.add('no-scroll');
+    modalTitle.focus({preventScroll:true});
+    modalClose.focus({preventScroll:true});
+  }
+  function closeModal(){
+    backdrop.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if(lastFocus && lastFocus.focus){
+      try{ lastFocus.focus({preventScroll:true}); }catch(_){ lastFocus.focus(); }
     }
-    try{await submitToGoogle(payload);return {sent:true};}catch(_){}
-    try{return await submitToBackend(payload);}catch(_){}
-    return {sent:false};
   }
+  modalClose.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', function(e){ if(e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(backdrop.hidden) return;
+    if(e.key === 'Escape'){ closeModal(); return; }
+    if(e.key === 'Tab'){ e.preventDefault(); modalClose.focus(); }
+  });
 
-  form.addEventListener('submit',async function(e){
+  /* ---------- validation & submit ---------- */
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  form.addEventListener('submit', function(e){
     e.preventDefault();
     clearError();
-    const chefInputs=[...form.querySelectorAll('input[name=chef]:checked')];
-    const chefs=chefInputs.map(x=>x.value);
-    const chefNames=chefInputs.map(x=>x.dataset.name||x.value);
-    const formatEl=form.querySelector('input[name=format]:checked');
-    const format=formatEl?formatEl.value:'';
-    const formatOther=format===OTHER_FORMAT?formatOtherInput.value.trim():'';
-    const contact=form.contact.value.trim();
-    if(!chefs.length){showError('만나고 싶은 셰프를 한 명 이상 골라주세요.',form.querySelector('input[name=chef]'));return;}
-    if(format===OTHER_FORMAT&&!formatOther){showError('기타 형식을 고르셨다면 어떤 형식인지 직접 입력해 주세요.',formatOtherInput);return;}
-    if(!contact){showError('소식 받을 연락처를 남겨주세요.',form.contact);return;}
 
-    const payload={chefs:chefs,format:format,formatOther:formatOther,contact:contact};
-    submitBtn.disabled=true;
-    submitBtn.textContent='보내는 중…';
-    const outcome=await send(payload);
-    const sent=outcome.sent;
-    const failure=outcome.message||'';
-    if(sent){
-      showDone(chefNames,contact);
-    }else{
-      submitBtn.disabled=false;
-      submitBtn.textContent=submitLabel;
-      showError(failure||'전송에 실패했어요. 연결을 확인한 뒤 다시 시도해 주세요.');
+    var pkgInput = form.querySelector('input[name="package"]:checked');
+    if(!pkgInput){
+      showError('Choose a plan — or “Not sure yet” if you’d like a suggestion.', form.querySelector('input[name="package"]'));
+      return;
     }
+    if(!arrival.value || !departure.value){
+      showError('Add your arrival and departure dates. Best guess is fine if they aren’t booked yet.', arrival);
+      return;
+    }
+    if(departure.value < arrival.value){
+      showError('Your departure date needs to be on or after your arrival date.', departure);
+      return;
+    }
+    var partyEl = document.getElementById('party');
+    if(!partyEl.value){
+      showError('Tell us how many people are coming.', partyEl);
+      return;
+    }
+    var email = document.getElementById('email').value.trim();
+    var whatsapp = document.getElementById('whatsapp').value.trim();
+    if(!email && !whatsapp){
+      showError('Leave an email or a WhatsApp number so we can reply.', document.getElementById('email'));
+      return;
+    }
+    if(email && !isValidEmail(email)){
+      showError('That email address doesn’t look complete — check it and try again.', document.getElementById('email'));
+      return;
+    }
+    if(whatsapp && whatsapp.replace(/[^0-9]/g, '').length < 7){
+      showError('Add your WhatsApp number with the country code, or leave it blank.', document.getElementById('whatsapp'));
+      return;
+    }
+
+    var areas = Array.prototype.map.call(form.querySelectorAll('input[name="area"]:checked'), function(x){ return x.value; });
+    var areaNotes = document.getElementById('areaNotes').value.trim();
+    var basedIn = areas.join(', ');
+    if(areaNotes) basedIn = basedIn ? basedIn + ' · ' + areaNotes : areaNotes;
+
+    var diet = Array.prototype.map.call(form.querySelectorAll('input[name="diet"]:checked'), function(x){ return x.value; });
+    var pantry = !!form.querySelector('input[name="pantry"]:checked');
+
+    var payload = {
+      package: pkgInput.value,
+      packageLabel: pkgInput.dataset.label,
+      price: pkgInput.dataset.price,
+      arrival: arrival.value,
+      departure: departure.value,
+      party: partyEl.value,
+      budget: document.getElementById('budget').value,
+      basedIn: basedIn,
+      areas: areas,
+      areaNotes: areaNotes,
+      love: document.getElementById('love').value.trim(),
+      diet: diet,
+      dietNotes: document.getElementById('dietNotes').value.trim(),
+      pantry: pantry,
+      name: document.getElementById('name').value.trim(),
+      email: email,
+      whatsapp: whatsapp,
+      notes: document.getElementById('notes').value.trim(),
+      contactLabel: [email, whatsapp].filter(Boolean).join(' · ')
+    };
+
+    /* LIVE: post straight to the Google Form (same pattern as index.html).
+       With mode:'no-cors' the response is opaque; a network failure or
+       timeout rejects and shows an error instead of the thank-you modal. */
+    var params = new URLSearchParams();
+    params.append(ENTRY.plan, PLAN_OPTIONS[payload.package] || payload.packageLabel);
+    params.append(ENTRY.dates, payload.arrival + ' → ' + payload.departure);
+    params.append(ENTRY.partyBudget, payload.party + (payload.budget ? ' · ' + payload.budget + ' per person' : ' · budget not set'));
+    payload.areas.forEach(function(a){ params.append(ENTRY.areas, a); });
+    if(payload.areaNotes) params.append(ENTRY.areaNotes, payload.areaNotes);
+    if(payload.love) params.append(ENTRY.love, payload.love);
+    payload.diet.forEach(function(d){ params.append(ENTRY.diet, d); });
+    if(payload.dietNotes) params.append(ENTRY.dietNotes, payload.dietNotes);
+    if(payload.pantry) params.append(ENTRY.pantry, PANTRY_LABEL);
+    if(payload.name) params.append(ENTRY.name, payload.name);
+    params.append(ENTRY.contact, payload.contactLabel);
+    if(payload.notes) params.append(ENTRY.notes, payload.notes);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function(){ controller.abort(); }, 15000) : null;
+
+    fetch(FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: params,
+      signal: controller ? controller.signal : undefined
+    }).then(function(){
+      if(timer) window.clearTimeout(timer);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = submitLabel;
+      form.reset();
+      openModal(payload);
+    }).catch(function(){
+      if(timer) window.clearTimeout(timer);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = submitLabel;
+      showError('We couldn’t send your request — check your connection and try again, or message us on Instagram @thesaltminers.', submitBtn);
+    });
   });
 })();
 </script>
+
+<!--
+  ============================================================================
+  PRODUCTION WIRING NOTES — LIVE (concierge form posts to the Google Form below)
+  ============================================================================
+
+  1) INTAKE SUBMISSIONS  (already wired in the submit handler)
+
+     Live wiring — Google Form “The Salt Miners — Korea Chef Concierge Request”
+       • FORM_ACTION: https://docs.google.com/forms/d/e/1FAIpQLSdhr56rvkeOz-OvJ22L8GwvXpcYlT5Jtc7FEP7pkJVdVNfc1w/formResponse
+       • Entry IDs: plan entry.699037711 · dates entry.1633190235 ·
+         partyBudget entry.106462236 · areas entry.1755077524 ·
+         areaNotes entry.207676791 · love entry.565396447 ·
+         diet entry.1285681982 · dietNotes entry.1480300594 ·
+         pantry entry.168934784 · name entry.687420441 ·
+         contact entry.1777287000 · notes entry.1522453067
+       • Multi-select fields (area, diet) are appended once per checked value.
+       • Below is the earlier note if the endpoint ever needs to change:
+     Option A — Google Form (same pattern as saltminers_muse/index.html)
+       • Create a Google Form with matching fields and get each field's entry id:
+         package (radio), arrival (date), departure (date), party (dropdown),
+         budget (dropdown), area (checkboxes), areaNotes (short text),
+         love (short text), diet (checkboxes), dietNotes (short text),
+         name (short text), email (short text), whatsapp (short text), notes (paragraph).
+       • const FORM_ACTION = 'https://docs.google.com/forms/d/e/<FORM_ID>/formResponse';
+       • Build URLSearchParams: append each scalar field, and append each checked
+         area / diet value to its own entry id (Google accepts repeated keys for
+         checkbox fields). POST with fetch(FORM_ACTION, {method:'POST',
+         mode:'no-cors', body:params}). Response is opaque; treat as sent on resolve.
+       • In the Pickle mini-app, add a small backend relay at /api/submit like app.py.
+
+     Option B — Tally (fastest, no code)
+       • Build the same form at tally.so (free, unlimited responses, file uploads,
+         conditional logic). Either:
+           a) point every CTA (#request, .top-cta, .tier-cta) straight to the Tally
+              URL, or
+           b) embed Tally via its script and drop this custom form, or
+           c) POST JSON to a Tally webhook (Zapier/Make) and keep the modal.
+       • Email notification: turn on in Tally settings → goes to your inbox.
+
+     Option C — Netlify Forms / Function
+       • Quickest static option: add name="request" data-netlify="true" to <form>
+         and a hidden <input type="hidden" name="form-name" value="request">.
+         Netlify captures submissions in the dashboard (enable email notifications).
+       • Or a Netlify Function at /api/request: POST JSON → Google Sheet / Notion /
+         email via Resend or Postmark; return {ok:true} and show the modal on success.
+
+  2) PAYMENTS — Stripe Payment Links (only charge AFTER tables are confirmed)
+       • In Stripe Dashboard → Payment Links, create three one-time links:
+           "Korea Chef Table Concierge — 1 Day"        $25 USD
+           "Korea Chef Table Concierge — 3 Days"       $49 USD
+           "Korea Chef Table Concierge — 5–7 Days"     $89 USD
+       • Keep the current "no payment here" flow: you reply with availability, then
+         send the matching link (or embed it in the reply email/WhatsApp message).
+       • Optional: put the links in JS (const PAYMENT_LINKS = {oneday:'…',
+         threedays:'…', fullweek:'…'}) and render a second button inside the
+         thank-you modal: "Reserve my spot — $49" → window.open(link). For best
+         conversion, also add a Stripe link under each tier knockout button with
+         label "Pay & request" — but only if you're ready to refund if a room is full.
+       • In Stripe → Settings: enable receipts; no shipping address needed (service).
+       • Consider a 7-day refund note in the reply email if a room can't be secured.
+
+  3) DEPLOYMENT — keep the live waitlist page untouched
+       • Repo: aliheexx/thesaltminers (root index.html = current Korean waitlist).
+       • Add this file as concierge.html in the repo root and push → Netlify
+         auto-publishes. It will live at:
+             https://thesaltminers.netlify.app/concierge.html
+         (Netlify "Pretty URLs" also serves /concierge).
+       • Only index.html at the repo root is / — do NOT overwrite it.
+       • The header brand and footer link to "index.html" (the existing Korean page).
+
+  4) BEFORE THE FIRST DEMAND TEST (Reddit r/koreatravel, English reels)
+       • Replace the sample slip copy (No. 0012, Euljiro 3-ga) with a real booking
+         once a test booking exists, or keep it clearly as a specimen.
+       • Set up the reply inbox (e.g. concierge@thesaltminers.com or Gmail alias)
+         and a canned 24h reply with 4–5 short questions + availability + Stripe link.
+       • Add analytics (Plausible or GA4) with events: "tier_click", "form_open",
+         "form_submit" to read the demand test.
+       • Optional: add a "hello@…" mailto link in the footer and a Cal.com link in
+         the thank-you modal for a 15-min call.
+  ============================================================================
+-->
 </body>
 </html>
