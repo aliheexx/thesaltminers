@@ -246,6 +246,9 @@ img{max-width:100%}
 .addon-body p strong{color:var(--cream);font-weight:500}
 .addon-body p:last-child{margin-bottom:0}
 .addon-body .addon-fine{font-size:12.5px;line-height:1.6;color:rgba(243,238,226,.62);padding-top:11px;border-top:1px solid rgba(243,238,226,.18)}
+.addon-body .addon-fine strong{color:var(--cream);font-weight:500}
+.addon-body .addon-fine a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
+.addon-body .addon-fine a:hover{border-bottom-color:var(--cream)}
 
 /* ---------- 04 questions ---------- */
 .qa{border-top:1px solid var(--ink)}
@@ -305,6 +308,44 @@ textarea.inp{height:auto;min-height:104px;padding:12px 13px;line-height:1.55;res
 .chip span{display:inline-block;max-width:100%;padding:10px 14px;border:1px solid var(--rule-strong);border-radius:999px;color:var(--ink-2);font-size:14px;line-height:1.3;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper-hi);font-weight:500}
 .chip input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+
+/* 06 pantry catalogue */
+.pc{display:grid;gap:24px}
+.pc-group{display:grid;gap:9px}
+.pc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-bottom:1px solid var(--ink);padding-bottom:7px}
+.pc-head h4{margin:0;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.06;letter-spacing:-.005em;color:var(--ink)}
+.pc-head h4 .pc-no{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--seal);margin-right:9px;vertical-align:2px}
+.pc-house{font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.pc-note{margin:-2px 0 3px;font-size:12px;line-height:1.55;color:var(--ink-3)}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+@media (min-width:760px){
+  .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-item:last-child:nth-child(odd){grid-column:1 / -1}
+}
+.pc-item{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr);gap:11px;align-items:start;padding:13px 14px;border:1px solid var(--rule-strong);background:var(--paper);cursor:pointer;transition:background .15s,border-color .15s}
+.pc-item:hover{border-color:var(--ink)}
+.pc-item input{position:absolute;opacity:0;pointer-events:none}
+.pc-check{width:18px;height:18px;margin-top:3px;border:1px solid var(--ink-2);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.pc-check::after{content:"";width:9px;height:4px;margin-top:-2px;border-left:2px solid var(--paper-hi);border-bottom:2px solid var(--paper-hi);transform:rotate(-45deg);opacity:0}
+.pc-item input:checked + .pc-check{background:var(--ink);border-color:var(--ink)}
+.pc-item input:checked + .pc-check::after{opacity:1}
+.pc-item input:focus-visible + .pc-check{outline:2px solid var(--ink);outline-offset:2px}
+.pc-body{display:grid;gap:4px;min-width:0}
+.pc-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1px 12px}
+.pc-name{font-family:var(--serif);font-size:19.5px;line-height:1.1;letter-spacing:-.004em;color:var(--ink)}
+.pc-price{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--seal);white-space:nowrap}
+.pc-desc{font-size:12.8px;line-height:1.55;color:var(--ink-2)}
+.pc-item:has(input:checked){background:var(--ink);border-color:var(--ink)}
+.pc-item:has(input:checked) .pc-name{color:var(--paper-hi)}
+.pc-item:has(input:checked) .pc-desc{color:rgba(243,238,226,.72)}
+.pc-item:has(input:checked) .pc-price{color:#E0A88F}
+.pc-item:has(input:checked) .pc-check{background:var(--paper-hi);border-color:var(--paper-hi)}
+.pc-item:has(input:checked) .pc-check::after{border-color:var(--ink)}
+.pc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 18px;margin-top:18px;padding-top:11px;border-top:1px solid var(--rule)}
+.pc-total{margin:0;font-family:var(--cond);font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.pc-total.on{color:var(--ink)}
+.pc-total b{color:var(--seal);font-weight:600}
+.pc-fine{margin:0;font-size:11.5px;line-height:1.55;color:var(--ink-3);max-width:44em}
 .field-block{margin-top:13px}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px 14px}
 @media (min-width:760px){ .contact-grid{grid-template-columns:1fr 1fr 1fr} }
@@ -557,7 +598,7 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
         <div class="addon-body">
           <p><strong>Chef pantry delivery (add-on).</strong> Some of the best things our chefs make aren’t served at a table. Their Smart Stores sell seasonings, <em>jang</em> (fermented sauces), handmade sausages, cured meats and traditional liquor — but ordering takes a Korean phone number, Korean ID verification and a Korean card, which is where most visitors get stuck. <strong>We order it for you</strong> from the chef’s own store — no stock kept on our side — and have it delivered to your hotel or Airbnb anywhere in Korea (hotels &amp; Airbnbs nationwide), timed to your check-in date.</p>
           <p><strong>Enjoy it in Korea, not at home.</strong> Cured meats and alcohol can’t be taken out of Korea or shipped internationally. Plan to enjoy sausages, cured meats and traditional liquor at your hotel or Airbnb during your stay; light seasonings and shelf-stable jars are the ones to bring home.</p>
-          <p class="addon-fine">Tick the box on the request form — “Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb” — and we’ll quote the items and delivery in our reply. Nothing is paid here.</p>
+          <p class="addon-fine"><strong>On the shelf this season:</strong> Hansan Sogokju rice wine &amp; Bul-Sogokju (Chef #005), handmade Jeju black pork sausages &amp; jambon (Chef #002), and Moon Bread loaves (Chef #008). Pick items directly in the request form below — no Korean apps needed — and we’ll quote the items and delivery in our reply. Nothing is paid here. <a href="#request">Choose pantry items ↓</a></p>
         </div>
       </aside>
 
@@ -605,7 +646,7 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
         </details>
         <details>
           <summary>Can you send chef pantry products to my hotel? <span class="plus" aria-hidden="true">+</span></summary>
-          <p>Yes — that’s our <strong>Hotel Pantry Delivery (Add-on)</strong>. Many of the chefs we’ve introduced sell seasonings, <em>jang</em> (fermented sauces), handmade sausages, cured meats and traditional liquor on their own Smart Stores, but ordering needs Korean phone verification and a Korean card. We order it from the chef’s own store — no stock kept on our side — and have it delivered to your hotel or Airbnb anywhere in Korea (hotels &amp; Airbnbs nationwide — Seoul, Busan, Jeju, Gyeongju, Gangneung or beyond), timed to your check-in date. One thing to know: cured meats and alcohol cannot be taken out of Korea or shipped internationally, so enjoy those during your stay and bring home the shelf-stable seasonings and sauces. Tick the add-on box on the form and we’ll quote the items and delivery with our reply.</p>
+          <p>Yes — that’s our <strong>Hotel Pantry Delivery (Add-on)</strong>. Many of the chefs we’ve introduced sell seasonings, <em>jang</em> (fermented sauces), handmade sausages, cured meats and traditional liquor on their own Smart Stores, but ordering needs Korean phone verification and a Korean card. We order it from the chef’s own store — no stock kept on our side — and have it delivered to your hotel or Airbnb anywhere in Korea (hotels &amp; Airbnbs nationwide — Seoul, Busan, Jeju, Gyeongju, Gangneung or beyond), timed to your check-in date. One thing to know: cured meats and alcohol cannot be taken out of Korea or shipped internationally, so enjoy those during your stay and bring home the shelf-stable seasonings and sauces. Pick the items you want in section 06 of the request form below — no Korean apps needed — and we’ll quote the items and delivery with our reply.</p>
         </details>
         <details>
           <summary>How far in advance should I book? <span class="plus" aria-hidden="true">+</span></summary>
@@ -739,9 +780,105 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
 
         <fieldset class="fs">
           <legend><span class="qn">06</span>Hotel Pantry Delivery (Add-on)</legend>
-          <p class="fhint">Optional. Chef-pantry items from the chefs’ own Smart Stores — seasonings, jang, handmade sausages, cured meats, traditional liquor — ordered for you (no stock kept on our side) and delivered to your hotel or Airbnb anywhere in Korea, timed to your check-in. Cured meats and alcohol can’t leave Korea; enjoy them during your stay. We’ll quote the items and delivery in our reply.</p>
-          <div class="chips">
-            <label class="chip"><input type="checkbox" id="pantry" name="pantry" value="Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb"><span>Also interested in chef pantry / traditional liquor delivery to my Korea hotel / Airbnb</span></label>
+          <p class="fhint">Optional. Tick any chef-made items you’d like delivered to your hotel or Airbnb anywhere in Korea, timed to your check-in. We order them from the chef’s own store — no stock kept on our side — and confirm availability and quote the items and delivery in our reply. Cured meats and alcohol can’t leave Korea; enjoy them during your stay. Nothing is paid here.</p>
+
+          <div class="pc">
+            <div class="pc-group">
+              <div class="pc-head">
+                <h4><span class="pc-no">CHEF #005</span>Woo Hee-yeol</h4>
+                <span class="pc-house">Hansan Sogokju · Traditional liquor</span>
+              </div>
+              <div class="pc-grid">
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Hansan Sogokju — Traditional Sweet Rice Wine (700ml)" data-usd="16" data-krw="21500">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Hansan Sogokju — Traditional Sweet Rice Wine</span><span class="pc-price">700ml · ~$16 / ₩21,500</span></span>
+                    <span class="pc-desc">1,500-year-old Baekje-style brewed rice wine (18% ABV). Floral, honeyed, silky, and chilled — famously called “the wine you can’t stand up after drinking.” Enjoy chilled in your room.</span>
+                  </span>
+                </label>
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Bul-Sogokju — Oak-Aged Distilled Liquor (700ml)" data-usd="29" data-krw="39800">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Bul-Sogokju — Oak-Aged Distilled Liquor</span><span class="pc-price">700ml · ~$29 / ₩39,800</span></span>
+                    <span class="pc-desc">43% ABV distilled version of Sogokju, aged to a clean, aromatic finish — Korea’s answer to small-batch craft spirit. Great neat or on the rocks.</span>
+                  </span>
+                </label>
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Hansan Sogokju Miniature Tasting Set (100ml × 2 + Cup)" data-usd="47" data-krw="64000">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Hansan Sogokju Miniature Tasting Set</span><span class="pc-price">100ml × 2 + cup · ~$47 / ₩64,000</span></span>
+                    <span class="pc-desc">Two 100ml oak-aged bottles with a ceramic tasting cup — compact enough to pack in checked luggage home.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="pc-group">
+              <div class="pc-head">
+                <h4><span class="pc-no">CHEF #002</span>Kim Nam-tae</h4>
+                <span class="pc-house">Bau Butcher / Teraen · Charcuterie</span>
+              </div>
+              <p class="pc-note"><strong>Lead time:</strong> fresh / chilled and made in small batches — we check the current lead time when you request. Handmade batches can take longer around chef events, so tell us your dates early.</p>
+              <div class="pc-grid">
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Handmade Jeju Black Pork Sausage Pack — Nürnberger &amp; Bockwurst (200g each)" data-usd="15" data-krw="20000">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Handmade Jeju Black Pork Sausage Pack — Nürnberger &amp; Bockwurst</span><span class="pc-price">200g each · ~$15 / ₩20,000</span></span>
+                    <span class="pc-desc">Small-batch German-style sausages crafted from Korean black pork by Chef Kim Nam-tae. Pan-sear in your Airbnb or enjoy as a savory snack. (Fresh/chilled — enjoy during your stay; lead time checked upon request.)</span>
+                  </span>
+                </label>
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Handmade Black Pork Jambon (Sliced Cured Ham)" data-usd="6" data-krw="8000">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Handmade Black Pork Jambon — Sliced Cured Ham</span><span class="pc-price">~$6 / ₩8,000</span></span>
+                    <span class="pc-desc">Slow-cured Korean black pork ham, delicately salted — perfect with baguette and butter for a quick morning breakfast.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="pc-group">
+              <div class="pc-head">
+                <h4><span class="pc-no">CHEF #008</span>Woo Moon-sik</h4>
+                <span class="pc-house">Moon Bread · Bakery</span>
+              </div>
+              <div class="pc-grid">
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="72-Hour Cold-Fermented Plain Loaf (Saeng-Sikppang)" data-usd="4" data-krw="5900">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">72-Hour Cold-Fermented Plain Loaf — Saeng-Sikppang</span><span class="pc-price">~$4 / ₩5,900</span></span>
+                    <span class="pc-desc">Feather-light, milk-and-butter Pullman loaf fermented slowly for 3 days by a former hotel pastry chef. Rich enough to eat torn by hand with no toaster.</span>
+                  </span>
+                </label>
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Pollock Roe &amp; Gamtae Seaweed Loaf" data-usd="3" data-krw="3900">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Pollock Roe &amp; Gamtae Seaweed Loaf</span><span class="pc-price">~$3 / ₩3,900</span></span>
+                    <span class="pc-desc">Savory artisanal bread folded with briny seasoned pollock roe (myeongran) and crispy Korean wild seaweed (gamtae) — uniquely Korean comfort bread.</span>
+                  </span>
+                </label>
+                <label class="pc-item">
+                  <input type="checkbox" name="pantryItem" value="Roasted Garlic &amp; Olive Oil Loaf (Aglio e Olio)" data-usd="3" data-krw="4300">
+                  <span class="pc-check" aria-hidden="true"></span>
+                  <span class="pc-body">
+                    <span class="pc-top"><span class="pc-name">Roasted Garlic &amp; Olive Oil Loaf — Aglio e Olio</span><span class="pc-price">~$3 / ₩4,300</span></span>
+                    <span class="pc-desc">Soft cold-fermented bread studded with sweet roasted garlic, olive oil, and cheese — pairs effortlessly with wine or sausages.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-foot">
+            <p class="pc-total" id="pcTotal" aria-live="polite">No items ticked yet</p>
+            <p class="pc-fine">Approx. reference prices (USD / KRW). We confirm the chef’s current price and delivery fee in your quote — nothing is paid here.</p>
           </div>
         </fieldset>
 
@@ -899,6 +1036,28 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
     });
   });
 
+  /* ---------- pantry catalogue: live estimate ---------- */
+  var pantryInputs = Array.prototype.slice.call(form.querySelectorAll('input[name="pantryItem"]'));
+  var pcTotal = document.getElementById('pcTotal');
+  function updatePantryTotal(){
+    if(!pcTotal) return;
+    var picked = pantryInputs.filter(function(x){ return x.checked; });
+    if(!picked.length){
+      pcTotal.textContent = 'No items ticked yet';
+      pcTotal.classList.remove('on');
+      return;
+    }
+    var usd = 0, krw = 0;
+    picked.forEach(function(x){
+      usd += Number(x.getAttribute('data-usd') || 0);
+      krw += Number(x.getAttribute('data-krw') || 0);
+    });
+    pcTotal.textContent = picked.length + (picked.length === 1 ? ' item' : ' items') + ' · est. ~$' + usd + ' / ₩' + krw.toLocaleString('en-US');
+    pcTotal.classList.add('on');
+  }
+  pantryInputs.forEach(function(x){ x.addEventListener('change', updatePantryTotal); });
+  form.addEventListener('reset', function(){ window.setTimeout(updatePantryTotal, 0); });
+
   /* ---------- modal ---------- */
   function addSummaryRow(label, value){
     var row = document.createElement('div');
@@ -924,7 +1083,7 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
     addSummaryRow('Party', payload.party);
     addSummaryRow('Based in', payload.basedIn || 'Not decided yet');
     if(payload.diet.length) addSummaryRow('Can’t eat', payload.diet.join(', '));
-    if(payload.pantry) addSummaryRow('Pantry delivery', 'Interested — quote in reply');
+    if(payload.pantryItems.length) addSummaryRow('Pantry delivery', payload.pantryItems.join(', ') + ' — quote in reply');
     addSummaryRow('Reply to', payload.contactLabel);
 
     lastFocus = document.activeElement;
@@ -994,7 +1153,8 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
     if(areaNotes) basedIn = basedIn ? basedIn + ' · ' + areaNotes : areaNotes;
 
     var diet = Array.prototype.map.call(form.querySelectorAll('input[name="diet"]:checked'), function(x){ return x.value; });
-    var pantry = !!form.querySelector('input[name="pantry"]:checked');
+    var pantryItems = Array.prototype.map.call(form.querySelectorAll('input[name="pantryItem"]:checked'), function(x){ return x.value; });
+    var pantry = pantryItems.length > 0;
 
     var payload = {
       package: pkgInput.value,
@@ -1011,6 +1171,7 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
       diet: diet,
       dietNotes: document.getElementById('dietNotes').value.trim(),
       pantry: pantry,
+      pantryItems: pantryItems,
       name: document.getElementById('name').value.trim(),
       email: email,
       whatsapp: whatsapp,
@@ -1033,7 +1194,11 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
     if(payload.pantry) params.append(ENTRY.pantry, PANTRY_LABEL);
     if(payload.name) params.append(ENTRY.name, payload.name);
     params.append(ENTRY.contact, payload.contactLabel);
-    if(payload.notes) params.append(ENTRY.notes, payload.notes);
+    var notesOut = payload.notes;
+    if(payload.pantryItems.length){
+      notesOut = '[Selected Pantry Items: ' + payload.pantryItems.join(', ') + ']' + (notesOut ? '\n' + notesOut : '');
+    }
+    if(notesOut) params.append(ENTRY.notes, notesOut);
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
@@ -1078,6 +1243,12 @@ footer{background:var(--espresso);color:var(--cream-dim);padding:46px 0 54px;fon
          pantry entry.168934784 · name entry.687420441 ·
          contact entry.1777287000 · notes entry.1522453067
        • Multi-select fields (area, diet) are appended once per checked value.
+       • Pantry catalogue (06): each item is a checkbox named pantryItem whose
+         value is its display name. Any ticked item sends the one valid option
+         value (PANTRY_LABEL) to entry.168934784, and the ticked item names are
+         prepended to notes (entry.1522453067) as
+         “[Selected Pantry Items: item 1, item 2]” — so the single-option
+         checkbox field never receives an unlisted value (no 400 error).
        • Below is the earlier note if the endpoint ever needs to change:
      Option A — Google Form (same pattern as saltminers_muse/index.html)
        • Create a Google Form with matching fields and get each field's entry id:
