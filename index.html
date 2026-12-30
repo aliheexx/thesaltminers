@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E0F11">
 <title>the salt miners — 소개한 셰프 맛집·상품 한곳에</title>
-<meta name="description" content="the salt miners가 소개해 온 셰프 001~008의 식당 위치와 온라인 주문 링크를 한곳에 모았습니다. 외국인 방문객을 위한 Korea Chef Concierge로 바로 연결됩니다.">
+<meta name="description" content="the salt miners가 소개해 온 셰프 001~012의 식당 위치와 온라인 주문 링크를 한곳에 모았습니다. 외국인 방문객을 위한 Korea Chef Concierge로 바로 연결됩니다.">
 <meta property="og:title" content="the salt miners — 소개한 셰프 맛집·상품 한곳에">
-<meta property="og:description" content="소개해 온 셰프 8곳의 가게와 온라인 상품을 한곳에. 외국인은 Korea Chef Concierge로.">
+<meta property="og:description" content="소개해 온 셰프 12곳의 가게와 온라인 상품을 한곳에. 외국인은 Korea Chef Concierge로.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
 <style>
 :root{
   --bg:#0E0F11;
@@ -24,8 +28,14 @@
   --accent:#C0C6CE;
   --ink:#0E0F11;
   --grad:linear-gradient(135deg,#EDF0F4,#B4BCC8);
+  --silver-1:#E6E9EE;
+  --silver-2:#C7CDD7;
+  --silver-line:#E2E5EA;
+  --silver-grad:linear-gradient(135deg,#E6E9EE 0%,#C7CDD7 100%);
+  --silver-grad-hi:linear-gradient(135deg,#F1F3F6 0%,#D4D9E1 100%);
   --wrap:1080px;
-  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Inter",Helvetica,Arial,sans-serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Inter",Helvetica,Arial,sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
 }
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -46,24 +56,26 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:rgba(14,15,17,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .brand{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--cream);white-space:nowrap}
-.brand b{font-weight:900;font-size:18px;letter-spacing:-.03em;line-height:1}
-.brand span{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--faint)}
+.brand b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:21px;letter-spacing:-.015em;line-height:1}
+.brand span{font-family:var(--serif);font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--faint)}
+.brand-salt{display:block;flex:none;align-self:center;width:17px;height:17px;margin:0 -3px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0;transition:color .15s}
 .nav a:hover{color:var(--cream)}
-.nav .nav-en{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid #F4F1EA;border-radius:999px;background:#F4F1EA;color:var(--ink);font-size:13px;font-weight:800;transition:background .15s,color .15s,border-color .15s}
-.nav .nav-en:hover{background:#FFFFFF;border-color:#FFFFFF;color:var(--ink)}
+.nav .nav-en{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid var(--silver-line);border-radius:999px;background:linear-gradient(135deg,#E4E7ED 0%,#C4CAD4 100%);color:var(--ink);font-family:var(--serif);font-style:italic;font-size:14.5px;font-weight:600;letter-spacing:-.01em;box-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.nav .nav-en:hover{background:var(--silver-grad-hi);border-color:#F2F4F7;color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.7)}
 @media (max-width:760px){
   .nav a:not(.nav-en){display:none}
   .top-in{min-height:56px}
   .brand span{display:none}
-  .brand b{font-size:17px}
-  .nav .nav-en{min-height:36px;padding:0 13px;font-size:12.5px}
+  .brand b{font-size:19px}
+  .brand-salt{width:15px;height:15px}
+  .nav .nav-en{min-height:36px;padding:0 13px;font-size:13.5px}
 }
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(48px,7.5vw,88px) 0 clamp(30px,4.5vw,44px)}
-.eyebrow{margin:0;color:var(--accent);font-weight:800;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+.eyebrow{margin:0;font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:600;letter-spacing:.13em;font-size:13px;text-transform:uppercase}
 .hero h1{
   margin:16px 0 0;font-weight:900;font-size:clamp(36px,5.6vw,62px);
   line-height:1.04;letter-spacing:-.045em;color:var(--cream);
@@ -87,17 +99,17 @@ a{color:inherit}
 .qcard .qsub{font-size:13.5px;line-height:1.45;color:var(--muted)}
 .qcard .qar{position:absolute;top:18px;right:20px;font-size:17px;line-height:1;color:var(--accent)}
 .qcard-en{
-  background:#F4F1EA;border-color:#F4F1EA;color:var(--ink);
-  box-shadow:0 8px 24px rgba(0,0,0,.32);
+  background:var(--silver-grad);border-color:var(--silver-line);color:var(--ink);
+  box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.55);
   transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;
 }
-.qcard-en:hover{background:#FFFFFF;border-color:#FFFFFF;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.42)}
+.qcard-en:hover{background:var(--silver-grad-hi);border-color:#EEF0F3;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
 .qcard-en .qno{color:rgba(14,15,17,.62)}
-.qcard-en b{color:var(--ink)}
-.qcard-en .qsub{color:rgba(14,15,17,.72)}
+.qcard-en b{color:var(--ink);font-family:var(--serif);font-style:italic;font-weight:600;font-size:23px;letter-spacing:-.01em;line-height:1.15}
+.qcard-en .qsub{color:rgba(14,15,17,.72);font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;letter-spacing:0}
 .qcard-en .qar{
   top:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;
-  width:30px;height:30px;border-radius:50%;background:var(--ink);color:#F4F1EA;
+  width:30px;height:30px;border-radius:50%;background:var(--ink);color:#DDE1E7;
   font-size:15px;transition:transform .18s;
 }
 .qcard-en:hover .qar{transform:translate(2px,-2px)}
@@ -117,36 +129,51 @@ a{color:inherit}
 .sec-head h2{margin:0;font-weight:900;font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.04em}
 .sec-lede{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--muted);max-width:38em}
 
-/* ---------- chef map cards ---------- */
-.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media (min-width:780px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} }
+/* ---------- category filter tabs ---------- */
+[hidden]{display:none !important}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(16px,2vw,20px);padding:2px 0 4px;min-width:0}
+.cat-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.cat-tab:hover{color:var(--cream);border-color:var(--line-2)}
+.cat-tab[aria-pressed="true"]{background:var(--grad);color:var(--ink);border-color:var(--cream)}
+.cat-tab .n{font-size:11.5px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;background:rgba(244,245,247,.14);font-variant-numeric:tabular-nums}
+.cat-tab[aria-pressed="true"] .n{background:rgba(14,15,17,.14)}
+.cat-tag{display:inline-flex;align-items:center;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted);white-space:nowrap;line-height:1.5}
+.chef-id,.shop-id{display:inline-flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+
+/* ---------- chef map cards (compact) ---------- */
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:780px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px} }
 .chef-card{
-  display:flex;flex-direction:column;min-width:0;
-  border:1px solid var(--line);border-radius:18px;background:var(--panel);
-  padding:20px 20px 18px;transition:border-color .18s,background .18s;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"meta links" "head links" "line links";
+  align-items:center;column-gap:10px;min-width:0;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  padding:10px 10px 10px 14px;transition:border-color .18s,background .18s;
 }
 .chef-card:hover{border-color:var(--line-2);background:var(--panel-2)}
-.chef-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.chef-meta .num{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);font-variant-numeric:tabular-nums}
-.chef-meta .area{font-size:12.5px;color:var(--faint);text-align:right}
-.chef-place{margin:0;font-weight:900;font-size:clamp(22px,2.4vw,27px);line-height:1.12;letter-spacing:-.04em}
-.chef-who{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--cream)}
-.chef-who span{color:var(--faint);font-weight:500;margin:0 5px}
-.chef-line{margin:10px 0 16px;font-size:14px;line-height:1.55;color:var(--muted)}
-.map-links{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.chef-meta{grid-area:meta;display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0;margin:0;line-height:1.2}
+.chef-meta .chef-id{gap:6px}
+.chef-meta .num{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent);font-variant-numeric:tabular-nums}
+.chef-meta .cat-tag{font-size:10.5px;padding:1px 6px;line-height:1.35}
+.chef-meta .area{min-width:0;flex:0 1 auto;font-size:11px;line-height:1.2;color:var(--faint);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chef-head{grid-area:head;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;margin:3px 0 0;min-width:0}
+.chef-place{margin:0;font-weight:900;font-size:17px;line-height:1.22;letter-spacing:-.035em;color:#F6B77E}
+.chef-who{margin:0;font-size:12px;font-weight:600;line-height:1.25;color:var(--cream)}
+.chef-who span{color:var(--faint);font-weight:500;margin:0 3px}
+.chef-line{grid-area:line;margin:2px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.map-links{grid-area:links;grid-row:1 / -1;align-self:center;display:flex;flex-direction:column;gap:4px;width:auto;margin:0}
 .map-link{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:42px;
-  padding:0 14px;border:1px solid var(--line-2);border-radius:999px;
-  font-size:13px;font-weight:800;color:var(--cream);text-decoration:none;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:26px;
+  padding:0 8px;border:1px solid var(--line-2);border-radius:999px;
+  font-size:11px;font-weight:800;line-height:1;color:var(--cream);text-decoration:none;white-space:nowrap;
   transition:background .15s,color .15s,border-color .15s;
 }
-.map-link::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--dot,var(--accent))}
+.map-link::before{content:"";width:5px;height:5px;border-radius:50%;flex:none;background:var(--dot,var(--accent))}
 .map-link.naver{--dot:#03C75A}
 .map-link.google{--dot:#4C8DF6}
-.map-link .ar{font-size:14px;line-height:1;flex:none;color:var(--muted);transition:color .15s}
+.map-link .ar{font-size:10px;line-height:1;flex:none;color:var(--muted);transition:color .15s}
 .map-link:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
 .map-link:hover .ar{color:var(--ink)}
-@media (max-width:340px){ .map-links{grid-template-columns:minmax(0,1fr)} }
 
 /* ---------- chef map (leaflet / my maps) ---------- */
 .mapblock{border:1px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden;margin-bottom:clamp(22px,3vw,30px)}
@@ -160,8 +187,14 @@ a{color:inherit}
 .btn-map .ar{font-size:14px;line-height:1}
 .btn-map-primary{background:var(--grad);border:1px solid var(--cream);color:var(--ink)}
 .btn-map-primary:hover{filter:brightness(1.05)}
-.btn-map-share{background:transparent;border:1px solid var(--line-2);color:var(--cream)}
-.btn-map-share:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+#btnNaverSave{background:rgba(3,199,90,.16);border:1px solid rgba(3,199,90,.55);color:#E8FFF1;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.25)}
+#btnNaverSave::before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:#03C75A;box-shadow:0 0 8px rgba(3,199,90,.7)}
+#btnNaverSave:hover{background:rgba(3,199,90,.26);border-color:rgba(3,199,90,.8);color:#F2FFF8;filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 16px rgba(3,199,90,.18)}
+.mapactions .btn-map{flex:0 0 auto;height:32px;min-height:32px;padding:0 12px;font-size:12px;gap:5px;letter-spacing:0}
+.mapactions .btn-map .ar{font-size:12px}
+#btnShare{width:32px;height:32px;min-height:32px;padding:0;gap:0;border-radius:50%;background:rgba(244,245,247,.06);border:1px solid var(--line-2);color:var(--cream)}
+#btnShare:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+#btnShare svg{display:block;width:15px;height:15px;flex:none;pointer-events:none}
 .btn-map[hidden]{display:none}
 .mappane{position:relative;z-index:0}
 .mappane[hidden]{display:none}
@@ -175,8 +208,8 @@ a{color:inherit}
   .mapbar{padding:12px}
   .maptabs{width:100%}
   .maptab{flex:1}
-  .mapactions{width:100%}
-  .btn-map-primary{flex:1 1 auto;padding:0 14px}
+  .mapactions{width:100%;justify-content:flex-end;gap:8px}
+  .btn-map-primary{flex:0 0 auto}
   .btn-map-share{flex:0 0 auto}
 }
 .leaflet-container{font-family:var(--sans);background:#15171B}
@@ -234,12 +267,14 @@ a{color:inherit}
 .shop-foot{margin:14px 0 0;font-size:12.5px;line-height:1.65;color:var(--faint)}
 .shop-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
 .shop-foot a:hover{color:var(--cream);border-bottom-color:var(--cream)}
+.shop-disclosure{margin-top:8px;color:var(--muted)}
 
 /* ---------- concierge band ---------- */
 .band{padding:clamp(34px,4.5vw,52px) 0;border-top:1px solid var(--line)}
 .band-in{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 @media (min-width:780px){ .band-in{flex-direction:row;align-items:center;justify-content:space-between;gap:32px} }
-.band h2{margin:0;font-weight:900;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.04em}
+.band .sec-kicker{font-family:var(--serif);font-style:italic;font-weight:600;font-size:13.5px;letter-spacing:.1em}
+.band h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,2.9vw,36px);line-height:1.15;letter-spacing:-.01em}
 .band .band-line{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted);max-width:40em}
 .btn-light{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;
@@ -252,12 +287,13 @@ a{color:inherit}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 32px}
-.foot-brand{font-weight:900;font-size:19px;letter-spacing:-.03em;color:var(--cream);text-decoration:none}
+.foot-brand{font-family:var(--serif);font-style:italic;font-weight:600;font-size:23px;letter-spacing:-.01em;color:var(--cream);text-decoration:none}
 .foot-sub{margin:5px 0 0;font-size:12px;color:var(--faint)}
+.en-serif{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
-.foot-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.foot-links a{font-family:var(--serif);font-style:italic;font-weight:500;font-size:14.5px;letter-spacing:0;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
 .foot-links a:hover{color:var(--cream);border-bottom-color:var(--cream)}
-.foot-bottom{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+.foot-bottom{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-weight:500;font-size:12.5px;letter-spacing:.02em;color:var(--faint)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -270,11 +306,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="index.html" aria-label="the salt miners — 셰프 아카이브">
-      <b>the salt miners</b><span>CHEF ARCHIVE</span>
+      <b>the salt miners</b><img class="brand-salt" src="data:image/png;base64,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" alt="🧂" width="17" height="17"><span>CHEF ARCHIVE</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#tables">셰프 맛집</a>
-      <a href="#shop">셰프 상품</a>
+      <a href="#tables">셰프 맛집 지도</a>
+      <a href="#shop">셰프 음식 주문</a>
       <a class="nav-en" href="concierge.html">For Travelers <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
@@ -285,9 +321,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap">
-      <p class="eyebrow">chef archive · 001–008</p>
+      <p class="eyebrow">chef archive · 001–012</p>
       <h1 id="heroTitle">소개해 온 셰프들의<br><em>맛집과 상품을 한곳에.</em></h1>
-      <p class="lead">한 명씩 소개해 온 셰프 8곳. 어디서 먹고 어디서 살 수 있는지 바로 연결합니다.</p>
+      <p class="lead">한 명씩 소개해 온 셰프 12곳. 어디서 먹고 어디서 살 수 있는지 바로 연결합니다.</p>
     </div>
   </section>
 
@@ -296,14 +332,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
     <div class="wrap quick-grid">
       <a class="qcard" href="#tables">
         <span class="qno">01</span>
-        <b>셰프 맛집</b>
-        <span class="qsub">소개한 셰프 8곳의 가게</span>
+        <b>셰프 맛집 지도</b>
+        <span class="qsub">소개한 셰프 12곳의 가게를 지도와 카테고리로</span>
         <span class="qar" aria-hidden="true">↓</span>
       </a>
       <a class="qcard" href="#shop">
         <span class="qno">02</span>
-        <b>셰프 상품 주문</b>
-        <span class="qsub">소시지 · 전통주 · 꿀 · 빵</span>
+        <b>셰프 음식 주문</b>
+        <span class="qsub">오일제 들깨미역국 밀키트</span>
         <span class="qar" aria-hidden="true">↓</span>
       </a>
       <a class="qcard qcard-en" href="concierge.html">
@@ -319,9 +355,18 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   <section class="sec" id="tables" aria-labelledby="tablesTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">01 — 맛집</p>
-        <h2 id="tablesTitle">소개한 셰프의 가게</h2>
-        <p class="sec-lede">지도에서 소개한 셰프 8곳을 한눈에 보고, 아래 카드에서 가게별 네이버지도·구글맵스 링크를 바로 열 수 있습니다.</p>
+        <p class="sec-kicker">01 — 맛집 지도</p>
+        <h2 id="tablesTitle">셰프 맛집 지도</h2>
+        <p class="sec-lede">지도에서 소개한 셰프 12곳을 한눈에 보고, 아래 카테고리로 골라 가게별 네이버지도·구글맵스 링크를 바로 열 수 있습니다.</p>
+      </div>
+
+      <div class="cat-tabs" id="mapTabs" role="group" aria-label="셰프 맛집 지도 카테고리">
+        <button type="button" class="cat-tab" data-filter="전체" aria-pressed="true">전체<span class="n">12</span></button>
+        <button type="button" class="cat-tab" data-filter="한식" aria-pressed="false">한식<span class="n">3</span></button>
+        <button type="button" class="cat-tab" data-filter="양식" aria-pressed="false">양식<span class="n">3</span></button>
+        <button type="button" class="cat-tab" data-filter="디저트" aria-pressed="false">디저트<span class="n">2</span></button>
+        <button type="button" class="cat-tab" data-filter="아시안" aria-pressed="false">아시안<span class="n">2</span></button>
+        <button type="button" class="cat-tab" data-filter="음료(주류)" aria-pressed="false">음료(주류)<span class="n">2</span></button>
       </div>
 
       <div class="mapblock" id="chefMap">
@@ -331,106 +376,138 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
             <button class="maptab" type="button" role="tab" id="tabGoogle" aria-selected="false" aria-controls="paneGoogle" tabindex="-1">구글맵스</button>
           </div>
           <div class="mapactions">
-            <a class="btn-map btn-map-primary" id="btnNaverSave" href="https://naver.me/50BN5PLZ" target="_blank" rel="noopener">네이버지도에 8곳 전체 저장 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="btn-map btn-map-primary" id="btnNaverSave" href="https://naver.me/50BN5PLZ" target="_blank" rel="noopener">네이버지도에 전체 저장 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="btn-map btn-map-primary" id="btnGoogleSave" href="https://www.google.com/maps/@36.35,127.05,7.5z" target="_blank" rel="noopener" hidden>구글맵스에서 열기 <span class="ar" aria-hidden="true">↗</span></a>
-            <button class="btn-map btn-map-share" id="btnShare" type="button">공유하기</button>
+            <button class="btn-map btn-map-share" id="btnShare" type="button" aria-label="지도 링크 공유하기" title="공유하기"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5V15"/><path d="M8 7.3 12 3.5l4 3.8"/><path d="M8.5 10.5h-2A2.5 2.5 0 0 0 4 13v5a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-5a2.5 2.5 0 0 0-2.5-2.5h-2"/></svg></button>
           </div>
         </div>
         <div class="mappane" id="paneNaver" role="tabpanel" aria-labelledby="tabNaver">
-          <div class="leaflet-host" id="naverLeaflet" aria-label="솔트마이너 셰프 8곳의 위치 지도"></div>
+          <div class="leaflet-host" id="naverLeaflet" aria-label="솔트마이너 셰프 12곳의 위치 지도"></div>
         </div>
         <div class="mappane" id="paneGoogle" role="tabpanel" aria-labelledby="tabGoogle" hidden>
-          <div class="leaflet-host" id="googleLeaflet" aria-label="솔트마이너 셰프 8곳의 위치 지도 (구글 지도)"></div>
+          <div class="leaflet-host" id="googleLeaflet" aria-label="솔트마이너 셰프 12곳의 위치 지도 (구글 지도)"></div>
         </div>
-        <p class="mapnote"><b>마커</b>를 누르면 가게 정보와 저장 링크가 열립니다. 가까이 붙은 마커는 숫자로 묶여 보이고, 누르면 확대됩니다. <b>네이버지도에 8곳 전체 저장</b>을 누르면 8곳이 담긴 공개 리스트가 열려 내 리스트에 한 번에 담을 수 있습니다.</p>
+        <p class="mapnote"><b>카테고리 탭</b>을 누르면 해당하는 가게 카드와 지도 마커만 골라 보여 주고, 지도는 그 가게들에 맞게 확대됩니다. <b>마커</b>를 누르면 가게 정보와 저장 링크가 열립니다. 가까이 붙은 마커는 숫자로 묶여 보이고, 누르면 확대됩니다. <b>네이버지도에 전체 저장</b>을 누르면 공개 리스트가 열려 내 리스트에 한 번에 담을 수 있습니다.</p>
       </div>
 
       <ol class="cards">
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">001</span><span class="area">서울 문래 · 을지로</span></div>
-          <h3 class="chef-place">철산장</h3>
-          <p class="chef-who">이정혁 <span>·</span> 평양냉면</p>
+        <li class="chef-card" data-cat="한식">
+          <div class="chef-meta"><span class="chef-id"><span class="num">001</span><i class="cat-tag">한식</i></span><span class="area">서울 문래 · 을지로</span></div>
+          <div class="chef-head"><h3 class="chef-place">철산장</h3><p class="chef-who">이정혁 <span>·</span> 평양냉면</p></div>
           <p class="chef-line">매일 매장에서 뽑는 메밀면에 맑은 육수. 돼지갈비와 평양만두까지.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/2090672889" target="_blank" rel="noopener" aria-label="철산장 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=9574685408938327667" target="_blank" rel="noopener" aria-label="철산장 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=9574685408938327667" target="_blank" rel="noopener" aria-label="철산장 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">002</span><span class="area">전남 곡성</span></div>
-          <h3 class="chef-place">테라엔 · 바우정육점</h3>
-          <p class="chef-who">김남태 <span>·</span> 수제 소시지 · 샤퀴테리</p>
+        <li class="chef-card" data-cat="양식">
+          <div class="chef-meta"><span class="chef-id"><span class="num">002</span><i class="cat-tag">양식</i></span><span class="area">전남 곡성</span></div>
+          <div class="chef-head"><h3 class="chef-place">테라엔 · 바우정육점</h3><p class="chef-who">김남태 <span>·</span> 수제 소시지 · 샤퀴테리</p></div>
           <p class="chef-line">직접 키운 흑돼지로 만든 수제 소시지와 잠봉. 곡성 테라밸리 안 카페.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/2043122224" target="_blank" rel="noopener" aria-label="테라엔 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=1726031442459375327" target="_blank" rel="noopener" aria-label="테라엔 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=1726031442459375327" target="_blank" rel="noopener" aria-label="테라엔 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">003</span><span class="area">서울 마포 · 대흥</span></div>
-          <h3 class="chef-place">벌</h3>
-          <p class="chef-who">원강효 <span>·</span> 꿀 · 꿀 요거트</p>
+        <li class="chef-card" data-cat="디저트">
+          <div class="chef-meta"><span class="chef-id"><span class="num">003</span><i class="cat-tag">디저트</i></span><span class="area">서울 마포 · 대흥</span></div>
+          <div class="chef-head"><h3 class="chef-place">벌</h3><p class="chef-who">원강효 <span>·</span> 꿀 · 꿀 요거트</p></div>
           <p class="chef-line">경의선숲길 3층, 양봉 가족이 만든 꿀 카페. 꿀 그릭요거트가 시그니처.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/3875413218" target="_blank" rel="noopener" aria-label="벌 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=5789965390012664148" target="_blank" rel="noopener" aria-label="벌 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=5789965390012664148" target="_blank" rel="noopener" aria-label="벌 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">004</span><span class="area">서울 연남 · 홍대</span></div>
-          <h3 class="chef-place">요쇼쿠야코우</h3>
-          <p class="chef-who">고준필 <span>·</span> 비후카츠 · 경양식</p>
+        <li class="chef-card" data-cat="아시안">
+          <div class="chef-meta"><span class="chef-id"><span class="num">004</span><i class="cat-tag">아시안</i></span><span class="area">서울 연남 · 홍대</span></div>
+          <div class="chef-head"><h3 class="chef-place">요쇼쿠야코우</h3><p class="chef-who">고준필 <span>·</span> 비후카츠 · 경양식</p></div>
           <p class="chef-line">소 살치살 비후카츠에 특제 데미글라스. 20년 경력 일본식 경양식.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/1015300168" target="_blank" rel="noopener" aria-label="요쇼쿠야코우 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=11310331066154784550" target="_blank" rel="noopener" aria-label="요쇼쿠야코우 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=11310331066154784550" target="_blank" rel="noopener" aria-label="요쇼쿠야코우 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">005</span><span class="area">충남 서천 한산면</span></div>
-          <h3 class="chef-place">한산소곡주</h3>
-          <p class="chef-who">우희열 명인 <span>·</span> 전통주</p>
+        <li class="chef-card" data-cat="음료(주류)">
+          <div class="chef-meta"><span class="chef-id"><span class="num">005</span><i class="cat-tag">음료(주류)</i></span><span class="area">충남 서천 한산면</span></div>
+          <div class="chef-head"><h3 class="chef-place">한산소곡주</h3><p class="chef-who">우희열 명인 <span>·</span> 전통주</p></div>
           <p class="chef-line">1,500년을 이어온 백제식 쌀 발효주. 한산면 양조장에서 빚습니다.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/1750322960" target="_blank" rel="noopener" aria-label="한산소곡주 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=15999411340705675591" target="_blank" rel="noopener" aria-label="한산소곡주 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=15999411340705675591" target="_blank" rel="noopener" aria-label="한산소곡주 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">006</span><span class="area">서울 용산 · 삼각지</span></div>
-          <h3 class="chef-place">오일제</h3>
-          <p class="chef-who">신동훈 <span>·</span> 들깨 미역국</p>
+        <li class="chef-card" data-cat="한식">
+          <div class="chef-meta"><span class="chef-id"><span class="num">006</span><i class="cat-tag">한식</i></span><span class="area">서울 용산 · 삼각지</span></div>
+          <div class="chef-head"><h3 class="chef-place">오일제</h3><p class="chef-who">신동훈 <span>·</span> 들깨 미역국</p></div>
           <p class="chef-line">가마솥에 끓인 들깨 미역국 한 상. 미쉐린 빕구르망 2026.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/1749453026" target="_blank" rel="noopener" aria-label="오일제 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=7076546919007967653" target="_blank" rel="noopener" aria-label="오일제 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=7076546919007967653" target="_blank" rel="noopener" aria-label="오일제 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">007</span><span class="area">충남 천안 성성동</span></div>
-          <h3 class="chef-place">오미영피자</h3>
-          <p class="chef-who">차호진 · 박주영 <span>·</span> 호두도우 피자</p>
+        <li class="chef-card" data-cat="양식">
+          <div class="chef-meta"><span class="chef-id"><span class="num">007</span><i class="cat-tag">양식</i></span><span class="area">충남 천안 성성동</span></div>
+          <div class="chef-head"><h3 class="chef-place">오미영피자</h3><p class="chef-who">차호진 · 박주영 <span>·</span> 호두도우 피자</p></div>
           <p class="chef-line">천안 호두를 넣은 호두도우와 임실 치즈 피자.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/1615268737" target="_blank" rel="noopener" aria-label="오미영피자 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=18421355975010171732" target="_blank" rel="noopener" aria-label="오미영피자 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=18421355975010171732" target="_blank" rel="noopener" aria-label="오미영피자 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
 
-        <li class="chef-card">
-          <div class="chef-meta"><span class="num">008</span><span class="area">서울 마포 연남동</span></div>
-          <h3 class="chef-place">문식빵</h3>
-          <p class="chef-who">우문식 <span>·</span> 저온 숙성 식빵</p>
+        <li class="chef-card" data-cat="디저트">
+          <div class="chef-meta"><span class="chef-id"><span class="num">008</span><i class="cat-tag">디저트</i></span><span class="area">서울 마포 연남동</span></div>
+          <div class="chef-head"><h3 class="chef-place">문식빵</h3><p class="chef-who">우문식 <span>·</span> 저온 숙성 식빵</p></div>
           <p class="chef-line">사흘 저온 발효한 생식빵과 명란 감태 식빵.</p>
           <div class="map-links">
             <a class="map-link naver" href="https://map.naver.com/p/entry/place/1263681805" target="_blank" rel="noopener" aria-label="문식빵 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="map-link google" href="https://maps.google.com/?cid=5555596093008875153" target="_blank" rel="noopener" aria-label="문식빵 구글맵스에서 열기">구글맵스 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=5555596093008875153" target="_blank" rel="noopener" aria-label="문식빵 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+
+        <li class="chef-card" data-cat="아시안">
+          <div class="chef-meta"><span class="chef-id"><span class="num">009</span><i class="cat-tag">아시안</i></span><span class="area">서울 마포 · 합정</span></div>
+          <div class="chef-head"><h3 class="chef-place">교다이야</h3><p class="chef-who">이계한 · 이성한 <span>·</span> 사누키우동</p></div>
+          <p class="chef-line">주문 후 면을 썰어 삶는 사누키우동. 미쉐린 빕 구르망 9년 연속.</p>
+          <div class="map-links">
+            <a class="map-link naver" href="https://map.naver.com/p/entry/place/36864685" target="_blank" rel="noopener" aria-label="교다이야 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=17766473084424391474" target="_blank" rel="noopener" aria-label="교다이야 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+
+        <li class="chef-card" data-cat="음료(주류)">
+          <div class="chef-meta"><span class="chef-id"><span class="num">010</span><i class="cat-tag">음료(주류)</i></span><span class="area">경기 김포 · 통진</span></div>
+          <div class="chef-head"><h3 class="chef-place">문배주양조원</h3><p class="chef-who">이기춘 명인 <span>·</span> 문배술 · 전통주</p></div>
+          <p class="chef-line">메조·찰수수 삼양주를 증류한 문배술. 국가무형문화재 제86-1호.</p>
+          <div class="map-links">
+            <a class="map-link naver" href="https://map.naver.com/p/entry/place/19711791" target="_blank" rel="noopener" aria-label="문배주양조원 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=14919279166069493845" target="_blank" rel="noopener" aria-label="문배주양조원 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+
+        <li class="chef-card" data-cat="한식">
+          <div class="chef-meta"><span class="chef-id"><span class="num">011</span><i class="cat-tag">한식</i></span><span class="area">서울 중구 · 신당</span></div>
+          <div class="chef-head"><h3 class="chef-place">고사리 익스프레스</h3><p class="chef-who">김제은 <span>·</span> 비건 누들 · 고사리</p></div>
+          <p class="chef-line">신당 중앙시장의 비건 누들. 미쉐린 빕 구르망·그린스타 동시 선정.</p>
+          <div class="map-links">
+            <a class="map-link naver" href="https://map.naver.com/p/entry/place/1347961644" target="_blank" rel="noopener" aria-label="고사리 익스프레스 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=141782153512342460" target="_blank" rel="noopener" aria-label="고사리 익스프레스 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+
+        <li class="chef-card" data-cat="양식">
+          <div class="chef-meta"><span class="chef-id"><span class="num">012</span><i class="cat-tag">양식</i></span><span class="area">서울 마포 · 연남</span></div>
+          <div class="chef-head"><h3 class="chef-place">뇨끼테리아 피우</h3><p class="chef-who">권혁진 <span>·</span> 토리노식 뇨끼 · 파스타</p></div>
+          <p class="chef-line">파주 감자로 빚는 토리노식 뇨끼. 손반죽·숙성 3일.</p>
+          <div class="map-links">
+            <a class="map-link naver" href="https://map.naver.com/p/entry/place/1845093378" target="_blank" rel="noopener" aria-label="뇨끼테리아 피우 네이버지도에서 열기">네이버지도 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="map-link google" href="https://maps.google.com/?cid=690730795085295763" target="_blank" rel="noopener" aria-label="뇨끼테리아 피우 구글지도에서 열기">구글지도 <span class="ar" aria-hidden="true">↗</span></a>
           </div>
         </li>
       </ol>
@@ -442,37 +519,26 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">02 — 주문</p>
-        <h2 id="shopTitle">셰프 가게에서 바로 사기</h2>
-        <p class="sec-lede">온라인으로 주문할 수 있는 셰프 상품만 모았습니다.</p>
+        <h2 id="shopTitle">셰프 음식 주문</h2>
+        <p class="sec-lede">온라인으로 주문할 수 있는 셰프 음식을 모았습니다.</p>
       </div>
 
-      <div class="shops">
-        <article class="shop">
-          <div class="shop-top"><span class="shop-no">002</span><span class="shop-chef">김남태 · 곡성 흑돼지</span></div>
-          <h3>바우정육점</h3>
-          <p class="shop-line">흑돼지 수제 소시지, 잠봉, 떡갈비.</p>
-          <p class="shop-note">주문이 몰려 배송까지 최대 5주 걸릴 수 있다고 안내 중입니다.</p>
-          <a class="btn-shop" href="https://smartstore.naver.com/bau_pig" target="_blank" rel="noopener">스마트스토어 열기 <span class="ar" aria-hidden="true">↗</span></a>
-        </article>
+      <div class="cat-tabs" id="shopTabs" role="group" aria-label="셰프 음식 주문 카테고리">
+        <button type="button" class="cat-tab" data-filter="전체" aria-pressed="true">전체<span class="n">1</span></button>
+      </div>
 
-        <article class="shop">
-          <div class="shop-top"><span class="shop-no">005</span><span class="shop-chef">우희열 명인 · 전통주</span></div>
-          <h3>한산소곡주</h3>
-          <p class="shop-line">한산소곡주, 불소곡주, 오크 미니어처 세트.</p>
-          <p class="shop-note">양조장 공식몰에서 전국 배송합니다.</p>
-          <a class="btn-shop" href="https://www.sogokju.co.kr/" target="_blank" rel="noopener">공식몰 열기 <span class="ar" aria-hidden="true">↗</span></a>
-        </article>
-
-        <article class="shop">
-          <div class="shop-top"><span class="shop-no">003</span><span class="shop-chef">원강효 · 국산 벌꿀</span></div>
-          <h3>벌 · 꿀건달</h3>
-          <p class="shop-line">국산 벌꿀 선물세트와 미니 세트.</p>
-          <p class="shop-note">29CM 브랜드관에서 판매 중입니다.</p>
-          <a class="btn-shop" href="https://www.29cm.co.kr/store/brand/1448" target="_blank" rel="noopener">29CM에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
+      <div class="shops" id="shopList">
+        <article class="shop" data-cat="밀키트·식재료">
+          <div class="shop-top"><span class="shop-id"><span class="shop-no">006</span><i class="cat-tag">밀키트·식재료</i></span><span class="shop-chef">신동훈 · 들깨 미역국</span></div>
+          <h3>오일제 들깨미역국 밀키트</h3>
+          <p class="shop-line">가마솥에 끓인 들깨 미역국 한 상을 집에서. 오일제 들깨미역국 밀키트.</p>
+          <p class="shop-note">쿠팡에서 판매 중입니다. 아래 버튼은 쿠팡 파트너스 링크입니다.</p>
+          <a class="btn-shop" href="https://link.coupang.com/a/jTyTsXNYjY" target="_blank" rel="noopener sponsored">쿠팡에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
         </article>
       </div>
 
       <p class="shop-foot">008 문식빵은 확인되는 온라인 판매처가 없어 매장 방문으로 안내합니다. 택배 문의는 인스타그램 <a href="https://www.instagram.com/moon__bread__/" target="_blank" rel="noopener">@moon__bread__</a>로 해 주세요. 가격·재고·배송은 각 판매처 기준입니다.</p>
+      <p class="shop-foot shop-disclosure">이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
   </section>
 
@@ -494,7 +560,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   <div class="wrap foot">
     <div>
       <a class="foot-brand" href="index.html">the salt miners</a>
-      <p class="foot-sub">셰프 아카이브 001–008 · chef archive</p>
+      <p class="foot-sub">셰프 아카이브 001–012 · <span class="en-serif">chef archive</span></p>
     </div>
     <div class="foot-links">
       <a href="https://instagram.com/thesaltminers" target="_blank" rel="noopener">Instagram @thesaltminers</a>
@@ -515,54 +581,74 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   /* 공개 리스트 · Google My Maps 설정 */
   var NAVER_LIST_URL = 'https://naver.me/50BN5PLZ';
   var MYMAPS = {
-    mid: '',
-    viewer: '',
-    embed: ''
+    mid: '1lR6gS6ws85fJhZCT2C6iCWQxgclGLPE',
+    viewer: 'https://www.google.com/maps/d/viewer?mid=1lR6gS6ws85fJhZCT2C6iCWQxgclGLPE',
+    embed: 'https://www.google.com/maps/d/embed?mid=1lR6gS6ws85fJhZCT2C6iCWQxgclGLPE&hl=ko'
   };
   var SHARE_URL = 'https://thesaltminers.netlify.app/#tables';
-  var SHARE_TITLE = 'the salt miners — 소개한 셰프 8곳 지도';
+  var SHARE_TITLE = 'the salt miners — 소개한 셰프 12곳 지도';
 
   var CHEFS = [
-    { no: '001', name: '철산장', chef: '이정혁', kind: '평양냉면', area: '서울 문래 · 을지로',
+    { no: '001', name: '철산장', chef: '이정혁', kind: '평양냉면', cat: '한식', area: '서울 문래 · 을지로',
       line: '매일 매장에서 뽑는 메밀면에 맑은 육수. 돼지갈비와 평양만두까지.',
       lat: 37.511927, lng: 126.8923209,
       naver: 'https://map.naver.com/p/entry/place/2090672889',
       google: 'https://maps.google.com/?cid=9574685408938327667' },
-    { no: '002', name: '테라엔 · 바우정육점', chef: '김남태', kind: '수제 소시지 · 샤퀴테리', area: '전남 곡성',
+    { no: '002', name: '테라엔 · 바우정육점', chef: '김남태', kind: '수제 소시지 · 샤퀴테리', cat: '양식', area: '전남 곡성',
       line: '직접 키운 흑돼지로 만든 수제 소시지와 잠봉. 곡성 테라밸리 안 카페.',
       lat: 35.2703936, lng: 127.3114172,
       naver: 'https://map.naver.com/p/entry/place/2043122224',
       google: 'https://maps.google.com/?cid=1726031442459375327' },
-    { no: '003', name: '벌', chef: '원강효', kind: '꿀 · 꿀 요거트', area: '서울 마포 · 대흥',
+    { no: '003', name: '벌', chef: '원강효', kind: '꿀 · 꿀 요거트', cat: '디저트', area: '서울 마포 · 대흥',
       line: '경의선숲길 3층, 양봉 가족이 만든 꿀 카페. 꿀 그릭요거트가 시그니처.',
       lat: 37.5482972, lng: 126.9390558,
       naver: 'https://map.naver.com/p/entry/place/3875413218',
       google: 'https://maps.google.com/?cid=5789965390012664148' },
-    { no: '004', name: '요쇼쿠야코우', chef: '고준필', kind: '비후카츠 · 경양식', area: '서울 연남 · 홍대',
+    { no: '004', name: '요쇼쿠야코우', chef: '고준필', kind: '비후카츠 · 경양식', cat: '아시안', area: '서울 연남 · 홍대',
       line: '소 살치살 비후카츠에 특제 데미글라스. 20년 경력 일본식 경양식.',
       lat: 37.5600961, lng: 126.9227561,
       naver: 'https://map.naver.com/p/entry/place/1015300168',
       google: 'https://maps.google.com/?cid=11310331066154784550' },
-    { no: '005', name: '한산소곡주', chef: '우희열 명인', kind: '전통주', area: '충남 서천 한산면',
+    { no: '005', name: '한산소곡주', chef: '우희열 명인', kind: '전통주', cat: '음료(주류)', area: '충남 서천 한산면',
       line: '1,500년을 이어온 백제식 쌀 발효주. 한산면 양조장에서 빚습니다.',
       lat: 36.080055, lng: 126.8023647,
       naver: 'https://map.naver.com/p/entry/place/1750322960',
       google: 'https://maps.google.com/?cid=15999411340705675591' },
-    { no: '006', name: '오일제', chef: '신동훈', kind: '들깨 미역국', area: '서울 용산 · 삼각지',
+    { no: '006', name: '오일제', chef: '신동훈', kind: '들깨 미역국', cat: '한식', area: '서울 용산 · 삼각지',
       line: '가마솥에 끓인 들깨 미역국 한 상. 미쉐린 빕구르망 2026.',
       lat: 37.5325421, lng: 126.9747537,
       naver: 'https://map.naver.com/p/entry/place/1749453026',
       google: 'https://maps.google.com/?cid=7076546919007967653' },
-    { no: '007', name: '오미영피자', chef: '차호진 · 박주영', kind: '호두도우 피자', area: '충남 천안 성성동',
+    { no: '007', name: '오미영피자', chef: '차호진 · 박주영', kind: '호두도우 피자', cat: '양식', area: '충남 천안 성성동',
       line: '천안 호두를 넣은 호두도우와 임실 치즈 피자.',
       lat: 36.8408035, lng: 127.1209363,
       naver: 'https://map.naver.com/p/entry/place/1615268737',
       google: 'https://maps.google.com/?cid=18421355975010171732' },
-    { no: '008', name: '문식빵', chef: '우문식', kind: '저온 숙성 식빵', area: '서울 마포 연남동',
+    { no: '008', name: '문식빵', chef: '우문식', kind: '저온 숙성 식빵', cat: '디저트', area: '서울 마포 연남동',
       line: '사흘 저온 발효한 생식빵과 명란 감태 식빵.',
       lat: 37.5625271, lng: 126.9239032,
       naver: 'https://map.naver.com/p/entry/place/1263681805',
-      google: 'https://maps.google.com/?cid=5555596093008875153' }
+      google: 'https://maps.google.com/?cid=5555596093008875153' },
+    { no: '009', name: '교다이야', chef: '이계한 · 이성한', kind: '사누키우동', cat: '아시안', area: '서울 마포 · 합정',
+      line: '주문 후 면을 썰어 삶는 사누키우동. 미쉐린 빕 구르망 9년 연속.',
+      lat: 37.5469039, lng: 126.913187,
+      naver: 'https://map.naver.com/p/entry/place/36864685',
+      google: 'https://maps.google.com/?cid=17766473084424391474' },
+    { no: '010', name: '문배주양조원', chef: '이기춘 명인', kind: '문배술 · 전통주', cat: '음료(주류)', area: '경기 김포 · 통진',
+      line: '메조·찰수수 삼양주를 증류한 문배술. 국가무형문화재 제86-1호.',
+      lat: 37.7004358, lng: 126.594479,
+      naver: 'https://map.naver.com/p/entry/place/19711791',
+      google: 'https://maps.google.com/?cid=14919279166069493845' },
+    { no: '011', name: '고사리 익스프레스', chef: '김제은', kind: '비건 누들 · 고사리', cat: '한식', area: '서울 중구 · 신당',
+      line: '신당 중앙시장의 비건 누들. 미쉐린 빕 구르망·그린스타 동시 선정.',
+      lat: 37.566265, lng: 127.0200105,
+      naver: 'https://map.naver.com/p/entry/place/1347961644',
+      google: 'https://maps.google.com/?cid=141782153512342460' },
+    { no: '012', name: '뇨끼테리아 피우', chef: '권혁진', kind: '토리노식 뇨끼 · 파스타', cat: '양식', area: '서울 마포 · 연남',
+      line: '파주 감자로 빚는 토리노식 뇨끼. 손반죽·숙성 3일.',
+      lat: 37.5591068, lng: 126.9241616,
+      naver: 'https://map.naver.com/p/entry/place/1845093378',
+      google: 'https://maps.google.com/?cid=690730795085295763' }
   ];
 
   var tabNaver = document.getElementById('tabNaver');
@@ -578,6 +664,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
 
   var mapNaver = null;
   var mapGoogle = null;
+  var mapStates = [];
+  var currentCat = '전체';
 
   btnNaverSave.href = NAVER_LIST_URL;
   if (MYMAPS.mid) {
@@ -623,7 +711,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
         attribution: '&copy; OpenStreetMap contributors'
       }).addTo(map);
     }
-    var bounds = L.latLngBounds([], []);
     var group = L.markerClusterGroup ? L.markerClusterGroup({
       showCoverageOnHover: false,
       maxClusterRadius: 44,
@@ -640,6 +727,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
         });
       }
     }) : null;
+    var markers = [];
     CHEFS.forEach(function (c) {
       var icon = L.divIcon({
         className: 'chef-pin',
@@ -666,12 +754,37 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
       marker.on('popupclose', function () {
         if (marker._icon) marker._icon.classList.remove('is-on');
       });
-      if (group) group.addLayer(marker); else marker.addTo(map);
-      bounds.extend([c.lat, c.lng]);
+      markers.push({ chef: c, marker: marker });
     });
     if (group) map.addLayer(group);
-    map.fitBounds(bounds, { padding: [46, 46], maxZoom: 10 });
-    return map;
+    var state = { map: map, group: group, markers: markers, kind: kind };
+    mapStates.push(state);
+    applyFilterToMap(state, currentCat);
+    return state;
+  }
+
+  /* 카테고리 탭: 지도 마커와 범위를 고른 카테고리만 남깁니다 */
+  function applyFilterToMap(state, cat) {
+    var map = state.map;
+    var group = state.group;
+    map.closePopup();
+    if (group) group.clearLayers();
+    else state.markers.forEach(function (it) { map.removeLayer(it.marker); });
+    var bounds = L.latLngBounds([], []);
+    var shown = state.markers.filter(function (it) {
+      return cat === '전체' || it.chef.cat === cat;
+    });
+    shown.forEach(function (it) {
+      if (group) group.addLayer(it.marker); else it.marker.addTo(map);
+      bounds.extend([it.chef.lat, it.chef.lng]);
+    });
+    if (!shown.length) return 0;
+    if (shown.length === 1) {
+      map.setView([shown[0].chef.lat, shown[0].chef.lng], 10, { animate: false });
+    } else {
+      map.fitBounds(bounds, { padding: [46, 46], maxZoom: 10, animate: false });
+    }
+    return shown.length;
   }
 
   function ensureGoogle() {
@@ -681,7 +794,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
         var frame = document.createElement('iframe');
         frame.className = 'mapframe';
         frame.src = MYMAPS.embed || ('https://www.google.com/maps/d/embed?mid=' + encodeURIComponent(MYMAPS.mid) + '&hl=ko');
-        frame.title = 'the salt miners · Chef Archive 001–008 — Google My Maps';
+        frame.title = 'the salt miners · Chef Archive 001–012 — Google My Maps';
         frame.loading = 'lazy';
         frame.allowFullscreen = true;
         frame.referrerPolicy = 'no-referrer-when-downgrade';
@@ -708,10 +821,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
     btnNaverSave.hidden = !isNaver;
     btnGoogleSave.hidden = isNaver;
     if (isNaver) {
-      if (mapNaver) mapNaver.invalidateSize();
+      if (mapNaver) mapNaver.map.invalidateSize();
     } else {
       ensureGoogle();
-      if (mapGoogle) mapGoogle.invalidateSize();
+      if (mapGoogle) mapGoogle.map.invalidateSize();
     }
   }
 
@@ -733,6 +846,35 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   if (!mapNaver) {
     naverHost.innerHTML = '<p class="map-fallback-msg">지도를 불러오지 못했습니다. 아래 카드의 네이버지도 링크를 눌러 주세요.</p>';
   }
+
+  /* 카테고리 필터 탭: 카테고리 수는 실제 항목 수로 다시 매깁니다 */
+  function initCatFilter(tabsRoot, itemRoot, onSelect) {
+    if (!tabsRoot || !itemRoot) return;
+    var tabs = Array.prototype.slice.call(tabsRoot.querySelectorAll('.cat-tab'));
+    var items = Array.prototype.slice.call(itemRoot.querySelectorAll('[data-cat]'));
+    function count(f) {
+      return f === '전체' ? items.length : items.filter(function (el) { return el.dataset.cat === f; }).length;
+    }
+    tabs.forEach(function (tab) {
+      var f = tab.dataset.filter;
+      var badge = tab.querySelector('.n');
+      var n = count(f);
+      if (badge) { badge.textContent = n; badge.hidden = n === 0; }
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+        items.forEach(function (el) {
+          el.hidden = !(f === '전체' || el.dataset.cat === f);
+        });
+        if (onSelect) onSelect(f);
+      });
+    });
+  }
+
+  initCatFilter(document.getElementById('mapTabs'), document.querySelector('#tables .cards'), function (f) {
+    currentCat = f;
+    mapStates.forEach(function (state) { applyFilterToMap(state, f); });
+  });
+  initCatFilter(document.getElementById('shopTabs'), document.getElementById('shopList'));
 
   var toastTimer = null;
   function showToast(msg) {
@@ -763,7 +905,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   }
 
   btnShare.addEventListener('click', function () {
-    var data = { title: SHARE_TITLE, text: 'the salt miners — 소개한 셰프 8곳의 가게 지도', url: SHARE_URL };
+    var data = { title: SHARE_TITLE, text: 'the salt miners — 소개한 셰프 12곳의 가게 지도', url: SHARE_URL };
     if (navigator.share) {
       navigator.share(data).catch(function (err) {
         if (err && err.name === 'AbortError') return;
