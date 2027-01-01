@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E0F11">
 <title>the salt miners — 소개한 셰프 맛집·상품 한곳에</title>
-<meta name="description" content="the salt miners가 소개해 온 셰프 001~012의 식당 위치와 온라인 주문 링크를 한곳에 모았습니다. 외국인 방문객을 위한 Korea Chef Concierge로 바로 연결됩니다.">
+<meta name="description" content="the salt miners가 소개해 온 셰프 001~012의 식당 위치와 온라인 주문 링크를 한곳에 모았습니다.">
 <meta property="og:title" content="the salt miners — 소개한 셰프 맛집·상품 한곳에">
-<meta property="og:description" content="소개해 온 셰프 12곳의 가게와 온라인 상품을 한곳에. 외국인은 Korea Chef Concierge로.">
+<meta property="og:description" content="소개해 온 셰프 12곳의 가게와 온라인 상품을 한곳에.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
@@ -62,15 +62,12 @@ a{color:inherit}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0;transition:color .15s}
 .nav a:hover{color:var(--cream)}
-.nav .nav-en{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid var(--silver-line);border-radius:999px;background:linear-gradient(135deg,#E4E7ED 0%,#C4CAD4 100%);color:var(--ink);font-family:var(--serif);font-style:italic;font-size:14.5px;font-weight:600;letter-spacing:-.01em;box-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
-.nav .nav-en:hover{background:var(--silver-grad-hi);border-color:#F2F4F7;color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.7)}
 @media (max-width:760px){
-  .nav a:not(.nav-en){display:none}
+  .nav{display:none}
   .top-in{min-height:56px}
   .brand span{display:none}
   .brand b{font-size:19px}
   .brand-salt{width:15px;height:15px}
-  .nav .nav-en{min-height:36px;padding:0 13px;font-size:13.5px}
 }
 
 /* ---------- hero ---------- */
@@ -86,7 +83,7 @@ a{color:inherit}
 /* ---------- quick nav ---------- */
 .quick{padding:0 0 clamp(40px,5.5vw,68px)}
 .quick-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media (min-width:820px){ .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} }
+@media (min-width:820px){ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} }
 .qcard{
   position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;
   padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;
@@ -98,28 +95,12 @@ a{color:inherit}
 .qcard b{font-weight:900;font-size:20px;line-height:1.2;letter-spacing:-.03em}
 .qcard .qsub{font-size:13.5px;line-height:1.45;color:var(--muted)}
 .qcard .qar{position:absolute;top:18px;right:20px;font-size:17px;line-height:1;color:var(--accent)}
-.qcard-en{
-  background:var(--silver-grad);border-color:var(--silver-line);color:var(--ink);
-  box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.55);
-  transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;
-}
-.qcard-en:hover{background:var(--silver-grad-hi);border-color:#EEF0F3;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
-.qcard-en .qno{color:rgba(14,15,17,.62)}
-.qcard-en b{color:var(--ink);font-family:var(--serif);font-style:italic;font-weight:600;font-size:23px;letter-spacing:-.01em;line-height:1.15}
-.qcard-en .qsub{color:rgba(14,15,17,.72);font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;letter-spacing:0}
-.qcard-en .qar{
-  top:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;
-  width:30px;height:30px;border-radius:50%;background:var(--ink);color:#DDE1E7;
-  font-size:15px;transition:transform .18s;
-}
-.qcard-en:hover .qar{transform:translate(2px,-2px)}
 @media (max-width:819px){
   .qcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:16px 18px}
   .qcard .qno{grid-column:1 / -1;margin-bottom:6px}
   .qcard b{grid-column:1}
   .qcard .qsub{grid-column:1}
   .qcard .qar{position:static;grid-column:2;grid-row:2 / span 2;align-self:center;font-size:20px;justify-self:end}
-  .qcard-en .qar{font-size:15px;width:32px;height:32px}
 }
 
 /* ---------- sections ---------- */
@@ -269,21 +250,6 @@ a{color:inherit}
 .shop-foot a:hover{color:var(--cream);border-bottom-color:var(--cream)}
 .shop-disclosure{margin-top:8px;color:var(--muted)}
 
-/* ---------- concierge band ---------- */
-.band{padding:clamp(34px,4.5vw,52px) 0;border-top:1px solid var(--line)}
-.band-in{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-@media (min-width:780px){ .band-in{flex-direction:row;align-items:center;justify-content:space-between;gap:32px} }
-.band .sec-kicker{font-family:var(--serif);font-style:italic;font-weight:600;font-size:13.5px;letter-spacing:.1em}
-.band h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,2.9vw,36px);line-height:1.15;letter-spacing:-.01em}
-.band .band-line{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted);max-width:40em}
-.btn-light{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;
-  background:var(--grad);color:var(--ink);border-radius:999px;text-decoration:none;
-  font-size:14.5px;font-weight:900;transition:filter .15s;white-space:nowrap;
-}
-.btn-light:hover{filter:brightness(1.05)}
-.btn-light .ar{font-size:16px;line-height:1}
-
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 32px}
@@ -311,7 +277,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#tables">셰프 맛집 지도</a>
       <a href="#shop">셰프 음식 주문</a>
-      <a class="nav-en" href="concierge.html">For Travelers <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
@@ -341,12 +306,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
         <b>셰프 음식 주문</b>
         <span class="qsub">오일제 들깨미역국 밀키트</span>
         <span class="qar" aria-hidden="true">↓</span>
-      </a>
-      <a class="qcard qcard-en" href="concierge.html">
-        <span class="qno">03</span>
-        <b>Korea Chef Concierge</b>
-        <span class="qsub">For travelers · English</span>
-        <span class="qar" aria-hidden="true">↗</span>
       </a>
     </div>
   </nav>
@@ -533,24 +492,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
           <h3>오일제 들깨미역국 밀키트</h3>
           <p class="shop-line">가마솥에 끓인 들깨 미역국 한 상을 집에서. 오일제 들깨미역국 밀키트.</p>
           <p class="shop-note">쿠팡에서 판매 중입니다. 아래 버튼은 쿠팡 파트너스 링크입니다.</p>
-          <a class="btn-shop" href="https://link.coupang.com/a/jTyTsXNYjY" target="_blank" rel="noopener sponsored">쿠팡에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
+          <a class="btn-shop" href="https://link.coupang.com/a/jTJX3YzlkW" target="_blank" rel="noopener sponsored">쿠팡에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
         </article>
       </div>
 
       <p class="shop-foot">008 문식빵은 확인되는 온라인 판매처가 없어 매장 방문으로 안내합니다. 택배 문의는 인스타그램 <a href="https://www.instagram.com/moon__bread__/" target="_blank" rel="noopener">@moon__bread__</a>로 해 주세요. 가격·재고·배송은 각 판매처 기준입니다.</p>
       <p class="shop-foot shop-disclosure">이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    </div>
-  </section>
-
-  <!-- ============ FOR TRAVELERS ============ -->
-  <section class="band" aria-labelledby="bandTitle">
-    <div class="wrap band-in">
-      <div>
-        <p class="sec-kicker">For travelers</p>
-        <h2 id="bandTitle">Korea Chef Concierge</h2>
-        <p class="band-line">외국인 방문객을 위한 영문 컨시어지. 식탁 예약부터 일정까지 100% 원격으로 챙깁니다.</p>
-      </div>
-      <a class="btn-light" href="concierge.html">영문 페이지 열기 <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -564,7 +511,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
     </div>
     <div class="foot-links">
       <a href="https://instagram.com/thesaltminers" target="_blank" rel="noopener">Instagram @thesaltminers</a>
-      <a href="concierge.html">Korea Chef Concierge (EN)</a>
     </div>
   </div>
   <div class="wrap foot-bottom">© 2026 the salt miners · Republic of Korea</div>
